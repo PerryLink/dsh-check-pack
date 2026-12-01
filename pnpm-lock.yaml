@@ -1,0 +1,897 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      dsh-aqua-input-check:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-archive-check:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-bid-ca-precheck:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-bid-qual-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-contract-stance:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-customs-doc-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-demurrage-ledger:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-drill-script-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-eia-guide-check:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-emergency-plan:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-essay-rubric-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-evidence-check:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-export-ctl-check:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-fmea-table-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-forecast-penalty:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-gongwen-flow-check:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-gongwen-word-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-guard-plan-qc:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-hazchem-check:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-hazplan-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-hidden-risk-map:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-hs-classify:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-icd-rule-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-lawcite-adapter:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-lc-doc-check:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-learning-gap-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-medrec-qc:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-nsfc-form-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-nurse-record-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-origin-rvc-check:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-ota-review-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-paper-doc-adapter:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-permit-report-check:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-pipeline-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-pleading-draft:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-policy-brief-draft:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-power-loss-split:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-power-ticket-check:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-ppap-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-protest-deadline:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-railway-window:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-repair-order-qc:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-review-reply-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-rulefile-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-safety-brief-check:
+        specifier: 0.2.9
+        version: 0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-site-log-check:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-soe-decision-check:
+        specifier: 0.2.13
+        version: 0.2.13(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-soilwater-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-sop-sync-check:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-spc-gbt-adapter:
+        specifier: 0.2.8
+        version: 0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-tender-extract:
+        specifier: 0.2.11
+        version: 0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-tender-matrix:
+        specifier: 0.2.12
+        version: 0.2.12(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+      dsh-warranty-calc:
+        specifier: 0.2.10
+        version: 0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0)
+
+packages:
+
+  '@deepseek-ai/cordis@4.1.0':
+    resolution: {integrity: sha512-CJrjNyBkKn1SfvBQUcgFYKFnLjS+uKrhdMsbHU60xabvi12d+xQ+IQSNlME5Z+B+4Zi6n4BDknKY94tEPeo47w==}
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/cordis-plugin-include': ~1.1.0
+      '@deepseek-ai/cordis-plugin-loader': ~1.1.0
+    peerDependenciesMeta:
+      '@deepseek-ai/cordis-plugin-include':
+        optional: true
+      '@deepseek-ai/cordis-plugin-loader':
+        optional: true
+
+  '@deepseek-ai/cosmokit@1.9.0':
+    resolution: {integrity: sha512-5O1S53mZiJyZYcvxxD0Qv1EY7qFPSxbGyD8CbVK6gw7W9FvcXZj2YIX1ZkOqyQQ3Xt2rFkZDHJv0+V3Zmmp8CA==}
+
+  '@deepseek-ai/schemastery@3.19.0':
+    resolution: {integrity: sha512-bDXoYQa7ghAhmdYD5VPlzKxEzJV/aKkz5l4V5h1u06z8GAPN1ROewSjvR9WiXhpa52E9fng8lpH5QdCRIQgnyQ==}
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  dsh-aqua-input-check@0.2.11:
+    resolution: {integrity: sha512-C24Iu0TP89XNNdJdJIzsL6Ck9F1qt7M8bWtLGDQ3Ue9n5UMXzG8yHXxw+VioxMvPEh7ui7vb/cbHU6vGiI57BQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-archive-check@0.2.9:
+    resolution: {integrity: sha512-I6svUOyzYJlnkj84XVcy70hEm4DN3P1zUqO+uwUWSmy2tmSUuuPnnlrskPcKXxPne1CYqgdwpi9U2CY5E8SJBg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-bid-ca-precheck@0.2.11:
+    resolution: {integrity: sha512-ESQWWeRTglICMRbqnavBSR3H8iEwlXYEDPxita5wubkjPH+dinkyBiVRyou8KKcSiDGC3BfXg1KTUpAvTikSyA==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-bid-qual-check@0.2.10:
+    resolution: {integrity: sha512-WHKqZvtac3jAMulSW+hn4Fk9ju8UrWGxZpjNQFA6XQ2koGNxianrYcVrXbA7N7dU3o8qJSh477uo8RzZ/FcELg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-contract-stance@0.2.9:
+    resolution: {integrity: sha512-2RrOR1F0DWLm0WPPPhg/t+x3ROEBnOR/gdg+QUVhuv7+0tyIBg3q/1/zjuTCB7LR1yKRY5+QEMl3fmjW5lC/Tg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-customs-doc-check@0.2.8:
+    resolution: {integrity: sha512-bf3i6oe/FIl8UM/lH6erEgiNtqjp9LAJitPKoNNPjVF92u0RewjBeKqy/7rznrplWLHNV7mEmGrbcvOTBeoVZg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-demurrage-ledger@0.2.9:
+    resolution: {integrity: sha512-CxE9FiumzNgUFJMqcjOjntG01MTdNg01qKDUR99dJxD3GNLfmDasIII1nDBuC5rBzbAdhdCP9auIamQ/Rk6C/A==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-drill-script-check@0.2.8:
+    resolution: {integrity: sha512-exJ4wckZ3bQnynnaj3KhM8cuOAxqxBEWSSGoVSBdPyOuMn8yNklnYbSv3WGHQnY1db1MdUoSRdRgbUfOU4urNQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-eia-guide-check@0.2.9:
+    resolution: {integrity: sha512-xlI5pH0zQEgrq1WjNXbGqprKWDa2FUzm+3xOYqsDkh5l6/K+QGP4C7xEQ3PiOIY1CwaglyYh0HZU3K6TLZKi0A==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-emergency-plan@0.2.8:
+    resolution: {integrity: sha512-xf/9Q6Y0RJo1GTg0M/3oU9X0r7EAvul7s7KFQafe2khoD8PmwXbaBiA2kf6l9YhthBJafW5/l0qmXRmTegmwBw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-essay-rubric-check@0.2.8:
+    resolution: {integrity: sha512-TiF2Voi8dBMr5XmuGUwuPUJIo6hBmui3v3z8uWWL/0KDMTFn5zwMAeZacehfYwixRWs+Mreym/F1niTSB3ZGmg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-evidence-check@0.2.11:
+    resolution: {integrity: sha512-7A46od4SHLMWT8d4C+UFSMpI6YHfgpjmQp9DqEcP3KcCqQxYXpVvYw7pBgyKrF6weRl8PxBc6Lbkal827wQ7mg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-export-ctl-check@0.2.11:
+    resolution: {integrity: sha512-ktfTrR+OdZAoBNRim7tJ3q5skeyHky2yW/FmG2RON5VS8gHL6od1hBLCEuUPBAQum0N+RYu3DZ2C88/TLvjQFw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-fmea-table-check@0.2.8:
+    resolution: {integrity: sha512-a0uEWlyy7FLS3efLK68iKUn606Ju0FVEkX1/nHapLqPTWjuPZQmKc9Bux8ic1p1o+EDcZlnxUtsUngRKuqp2dQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-forecast-penalty@0.2.8:
+    resolution: {integrity: sha512-O6VgtOADmbA3GeGdr0uQs/mTpHINa4dio/+Kd015NVGjrorcNYc+dt22u0bzzaWh69+Tjx1OHSoRKpo3Vcg0wA==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-gongwen-flow-check@0.2.9:
+    resolution: {integrity: sha512-RQCL5EfrpZ4LBxSgOEUVVSKyYUGvXsBE8e6YHtTrK90s9czJONKK81Q/t1HG13tdsCqe4FjpoLrVu+Uej9rV6g==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-gongwen-word-check@0.2.10:
+    resolution: {integrity: sha512-O1mgh9QG6cpCc6za5CYJYp1+hTy/mq826QnH9TKGvEJFTtIC0qC9mvpoUu8ZmWJP03yv/m/1RdINIYuWKT5Rjg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-guard-plan-qc@0.2.8:
+    resolution: {integrity: sha512-jVYbgKLWss6mKctzXmpMb1Lheknh4CK7JUQgm7GpVzLXZlGhKNuGhpdp+1SrpFSE91RxD3jZxw+cT9pYfEqfhA==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-hazchem-check@0.2.11:
+    resolution: {integrity: sha512-Ttvwb2Lz7+TGK///O8vsPgG0Bsr143f1vvcs7zN2mCnJsxXkLrZAncQmGJaMmtnBGIjpePz7XpVIav5oQTVL5A==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-hazplan-check@0.2.10:
+    resolution: {integrity: sha512-At6tIeItTpc5Wn8NCJd0pv1xGpYQ1BeQ6LOypYmUCo99OO78QVdj+DlWBHhpp8//qZaGhdz3/lonFiL5yUOoEw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-hidden-risk-map@0.2.8:
+    resolution: {integrity: sha512-uUsdpdmuSkzWCPUdfRNpWzDOvPbUOZPHAu5sJt1zZPN9YbFqlGQdMlm4qOHxDkST2ak+GgC1bB8yHjmfIMFhnQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-hs-classify@0.2.10:
+    resolution: {integrity: sha512-BywNBuML0zfDpLXakhcwhLrc8cCyExBoa0UClkoqya9Og0WZBW2ES3zl4Wl0IHEETuCNBr/K0VFszAraCuSDKg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-icd-rule-check@0.2.10:
+    resolution: {integrity: sha512-T/p6X1ijBlakg94tIhcvk1er6uPtqlkGGI1v6/i2kNt5U9Ivs+JDKTTdPzWQVS+R32GPJ7y2SKhUKH7UqF12pw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-lawcite-adapter@0.2.10:
+    resolution: {integrity: sha512-rENEv6q3ofXTLw8qZxVwsw0hDb1ALWRU4LS2MTWkp+qltt3PwvXRgZpadAU3GnD/fGQG98+uOXIEP+VatePY9g==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-lc-doc-check@0.2.9:
+    resolution: {integrity: sha512-Elbml9ND3Zzbl0p9TdDZ/UTWtosnIvpZGgJC1Y6NNKNbXz4V25mBmdcjZs3yGzYRtz1AveqCvQ5N5mGxfxtHTQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-learning-gap-check@0.2.8:
+    resolution: {integrity: sha512-IAdmxQl9b3MwqaUHmLYAkQqRlz4jLU5WeQRAIFmgpEZnCnaDLHq+YNvMgcTBDoHu1FBIlg4fS55h7xxI3+jung==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-medrec-qc@0.2.11:
+    resolution: {integrity: sha512-B+YaCY75HJrNW2JHHwX52Pwtsy3MPTfQ40sYvoOC3VPOR1SHltP7PES801VvcyTehU2tEfWC2sQTpGjMkjk8+w==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-nsfc-form-check@0.2.10:
+    resolution: {integrity: sha512-R1K7PSUiJ/ZRpNhw19T3wYBEJHF9yDiSnefO03B+hm1neUv1i8Xs/f1ZZLFUai/xgStQA4KacpaxL2hv9ff+5w==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-nurse-record-check@0.2.10:
+    resolution: {integrity: sha512-NXTFBK2BB7mRR5XsZ4BGTxWvE+0ydqdjE5gnQM/RZK6bdHR6RAlTQM8UCXERtORzPqgSPok0q5S3PQAzwNlXYw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-origin-rvc-check@0.2.9:
+    resolution: {integrity: sha512-pnFiyiieNgLCvXTbfYCVp6o6PSHjCSOsZ2tHlo/zSCGo3Yk3DcPyldSmlKiFsbfGM9LBSPC6z/DwJoNIGP0lUQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-ota-review-check@0.2.10:
+    resolution: {integrity: sha512-x+el50OwLazQL0xPTIbiseYMIbJ8Tv+cCZMWYFe3SUsE2LtVT9GVbX1cc/D8Q7ZmWB3exDaiqZitv36v08+FOg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-paper-doc-adapter@0.2.8:
+    resolution: {integrity: sha512-h/UX7lhdMPN8E0jBasdDjgXQBm4xcz7u0GhgNRl56IFkyexqJv5aJHh43fFxaKShZYEX8BgvITe/R74onqNtgQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-permit-report-check@0.2.10:
+    resolution: {integrity: sha512-9H+UXNAnSSFh2/y9VVugCBb6GuEG82OEdnUCUolJ0fWG516yrV2g1LezMWMaZ3ZZwSBK7uHyhv4/dXoJ+E9NYw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-pipeline-check@0.2.8:
+    resolution: {integrity: sha512-g2uEUSySr2FfsWMK7S9wBdHtZEpn8yt+cwAlY3gXIXPoN43Ob9VO8q7Le/8lVei9AKRC/mcIB2p2VLIGLQaL5A==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-pleading-draft@0.2.10:
+    resolution: {integrity: sha512-RX8l62MT2pJ7miExEt74lKC76iVoVU59kLMl5Ny0TOHHmFn5Bmuy8ZomluKwg4jjMFrD6oJtQ0VqjRIZW3u8sg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-policy-brief-draft@0.2.10:
+    resolution: {integrity: sha512-teqvPGcZlwhlRsqYtG088thMX5RPVgW5beqXWLJMEj9TGpHYjmLbJqlvXvow2HCScyubBcSc+FK7RyK1L4UqWw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-power-loss-split@0.2.9:
+    resolution: {integrity: sha512-ApRaeACiw5u/oxiEujz1XSlwRJY7OE2lPUoMouPSiSKg8CRDprF8rWx0py3LbvoqYFQLlDuzlTiVMXPcUM9J3Q==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-power-ticket-check@0.2.9:
+    resolution: {integrity: sha512-xOQUA6WDwVmQklp5oGa83q9Wj5h0ZrR3mAx7De92ZdtpOSmQ3t22PRwSn+eGp1626mPqndvjbbUyiUoZvCL0Ug==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-ppap-check@0.2.8:
+    resolution: {integrity: sha512-HMeC+GZPc7o2nbD9WksoUpRIryANZJzcc50mBkPEwVkaDYXNK487QTn6dpZJupPEX51dJM2oOhlnHU9pzeNOSw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-protest-deadline@0.2.10:
+    resolution: {integrity: sha512-+CGZyIxeR/kOHSBeIP21EGrcQoOaXT9arcG1hgiHwzhEmZdRcWnZrlRyGaXR9usBOZ2tNK0/yNDMitRvAmTKBg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-railway-window@0.2.8:
+    resolution: {integrity: sha512-2FA4Oly+cotRts8bEQjEyGjDaAsBI0iuqwTHES1itx4DrdhINShI4eGRBR781MdTdDQedFbfm3xsoXspquI8Bw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-repair-order-qc@0.2.10:
+    resolution: {integrity: sha512-6v6hNOLxCIB5kh3rvu6TLG2AJOywIW2eRXqY/FakbUjOHoG31DfykJVqmZE8d8+UAFOn2Xa+zjuWcuhViYIQXw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-review-reply-check@0.2.8:
+    resolution: {integrity: sha512-/8kg04KA6Ay467xbaXlIy+GaCd/q5wUdoG1ibRZ3P3O0xEqjPv5au1A+G9k1Uc72937cgG3YaBTBuyE1phTftA==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-rulefile-check@0.2.8:
+    resolution: {integrity: sha512-mjTRgKzBRSKE6SEccvUJZv/VYyQbl5TpPJ7VLoejkYC2G2gaFvY83VlFuVjoBYeVbn/NnKERpTa4L7J9XpkV1w==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-safety-brief-check@0.2.9:
+    resolution: {integrity: sha512-e90j6jPO1TiP9ffdgW44HWbvKJDRqSIbYiWjawzegsZg0Ijk+QgipVqmchHiNlK5jqAVyUkAwnswhmB3j2e7/w==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-site-log-check@0.2.11:
+    resolution: {integrity: sha512-3C7boSP4hHzYEOx5J/+23XpgBwI2SK4FzNACWtjsYlN6kmebVQgYT5evUB85QtaT7UZjNmMW2GQkreNfVky+fQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-soe-decision-check@0.2.13:
+    resolution: {integrity: sha512-f8f7oplhlCiCqmQ61Nsj09ewhcKqjKZ8Lm4enpdqlZxvZZklkaDBvGgch6WcKxNYRb8O0rjiJwSRMZLRmMKYWg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-soilwater-check@0.2.8:
+    resolution: {integrity: sha512-WOqj7Vhsh5MpUqUIPsz0l6MWDgBD0t4UjVFPlVG639uJMrS4zxLps6odtJXM0O92UGtryiGt6hrB7/tvlCGcZw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-sop-sync-check@0.2.8:
+    resolution: {integrity: sha512-kJLO/aY70x3Z+exoQ6DbZ9vx02o3Iwa9vIw9qe6FdlJt+WKgIsaaKIl5EfeTOx0WJDf/zKY4dTNMgQ/aWs1hhg==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-spc-gbt-adapter@0.2.8:
+    resolution: {integrity: sha512-gJhqD07EQ3qOzF2XXyezWPxcMeZrzNnmjUTMZaplVHy5hgdLEhHd4K4O5e8uH5AscBthvyukPnZ3UfWM7w17HQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-tender-extract@0.2.11:
+    resolution: {integrity: sha512-JCaG4VqWrDfBo5tcBFqp79y8PyeVuUWnbi61Vue/85Qbbg0XV26k66hpXUiZc/1gHu8aifgC9vIIEYD2dhkzNw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-tender-matrix@0.2.12:
+    resolution: {integrity: sha512-cY73vp7Rdlg8SLkZPQDjQPvVlV94TOfyHQCzOM3rtQQIt1tTzEgtXv4KDxsZ+JqZieF0QnnRFM2awLTw1VrSGQ==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+  dsh-warranty-calc@0.2.10:
+    resolution: {integrity: sha512-ZTU9fx1zR635N/5gdAPPwDK1E+Bq1i/or6Mid7RKNtsGtgv0zsB9AY35M8kSLY7p9mOwPvOJX+HcPdqkD9MSvw==}
+    engines: {dsh: '>=0.2.1-0 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.2
+      '@deepseek-ai/dsh-tools': '>=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0'
+      '@deepseek-ai/schemastery': ^3.18.2
+
+snapshots:
+
+  '@deepseek-ai/cordis@4.1.0':
+    dependencies:
+      '@deepseek-ai/cosmokit': 1.9.0
+      '@standard-schema/spec': 1.1.0
+
+  '@deepseek-ai/cosmokit@1.9.0': {}
+
+  '@deepseek-ai/schemastery@3.19.0':
+    dependencies:
+      '@deepseek-ai/cosmokit': 1.9.0
+      '@standard-schema/spec': 1.1.0
+
+  '@standard-schema/spec@1.1.0': {}
+
+  dsh-aqua-input-check@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-archive-check@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-bid-ca-precheck@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-bid-qual-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-contract-stance@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-customs-doc-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-demurrage-ledger@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-drill-script-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-eia-guide-check@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-emergency-plan@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-essay-rubric-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-evidence-check@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-export-ctl-check@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-fmea-table-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-forecast-penalty@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-gongwen-flow-check@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-gongwen-word-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-guard-plan-qc@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-hazchem-check@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-hazplan-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-hidden-risk-map@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-hs-classify@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-icd-rule-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-lawcite-adapter@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-lc-doc-check@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-learning-gap-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-medrec-qc@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-nsfc-form-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-nurse-record-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-origin-rvc-check@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-ota-review-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-paper-doc-adapter@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-permit-report-check@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-pipeline-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-pleading-draft@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-policy-brief-draft@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-power-loss-split@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-power-ticket-check@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-ppap-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-protest-deadline@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-railway-window@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-repair-order-qc@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-review-reply-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-rulefile-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-safety-brief-check@0.2.9(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-site-log-check@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-soe-decision-check@0.2.13(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-soilwater-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-sop-sync-check@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-spc-gbt-adapter@0.2.8(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-tender-extract@0.2.11(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-tender-matrix@0.2.12(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-warranty-calc@0.2.10(@deepseek-ai/cordis@4.1.0)(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/cordis': 4.1.0
+      '@deepseek-ai/schemastery': 3.19.0

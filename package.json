@@ -100,5 +100,8 @@
   "author": {
     "name": "PerryLink",
     "url": "https://github.com/PerryLink"
+  },
+  "scripts": {
+    "check": "node verify.mjs"
   }
 }

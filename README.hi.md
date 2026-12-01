@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-check-pack-hero-en-dark.webp">
-  <img src="docs/assets/dsh-check-pack-hero-en-light.webp" width="100%" alt="dsh-check-pack बैनर: बाईं ओर प्लगइन का नाम, मूल्य की दो पंक्तियाँ और पाद; दाईं ओर एक-पंक्ति का इंस्टॉल कमांड, सटीक वर्शन वाले तीन असली सदस्य, और एक ही bundle कार्ड में तब्दील होती सदस्य-कार्डों की गड्डी — उसमें package.json, cordis.patch.yml और checkers.json तीनों में 53-53 प्रविष्टियाँ, capabilities खाली और कोई रनटाइम कोड नहीं; दाईं ओर verify सील और नीचे आठ कवर किए गए क्षेत्र">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-hero-en-light.webp" width="100%" alt="dsh-check-pack बैनर: बाईं ओर प्लगइन का नाम, मूल्य की दो पंक्तियाँ और पाद; दाईं ओर एक-पंक्ति का इंस्टॉल कमांड, सटीक वर्शन वाले तीन असली सदस्य, और एक ही bundle कार्ड में तब्दील होती सदस्य-कार्डों की गड्डी — उसमें package.json, cordis.patch.yml और checkers.json तीनों में 53-53 प्रविष्टियाँ, capabilities खाली और कोई रनटाइम कोड नहीं; दाईं ओर verify सील और नीचे आठ कवर किए गए क्षेत्र">
 </picture>
 
 # dsh-check-pack
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-check-pack
 दायरा चीनी दस्तावेज़ हैं: व्यापार, सीमा शुल्क, निविदा, HSE, चिकित्सा, कानून, सरकार, विनिर्माण। हर जाँचकर्ता केवल सामग्री के भीतर के अंतर बताता है और **कानूनी, चिकित्सीय या सीमा शुल्क निर्णय कभी नहीं देता**; निष्कर्ष समीक्षक के पास रहता है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-check-pack-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-check-pack-flow-v5-light.svg" width="100%" alt="dsh-check-pack संरचना: बाईं ओर सटीक वर्शन वाले आठ सदस्य-पैकेज मध्य के एक bundle कार्ड में सिकुड़ते हैं — package.json की निर्भरताएँ, cordis.patch.yml की 53 insert पंक्तियाँ और checkers.json की 53 id/name/version प्रविष्टियाँ — नीचे node verify.mjs द्वार जाँचता है कि तीनों गिनतियाँ एक हैं, मेल न खाने पर throw; दाईं ओर वही bundle patch Cordis profile की 53 insert पंक्तियों में फैलता है; नीचे की बिंदुदार वापसी बताती है कि प्रकाशित पैकेज अपने आप upstream से नहीं बदलता — दोबारा build और publish करना होता है; पाद में आठ कवर किए गए क्षेत्र हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-flow-v5-light.svg" width="100%" alt="dsh-check-pack संरचना: बाईं ओर सटीक वर्शन वाले आठ सदस्य-पैकेज मध्य के एक bundle कार्ड में सिकुड़ते हैं — package.json की निर्भरताएँ, cordis.patch.yml की 53 insert पंक्तियाँ और checkers.json की 53 id/name/version प्रविष्टियाँ — नीचे node verify.mjs द्वार जाँचता है कि तीनों गिनतियाँ एक हैं, मेल न खाने पर throw; दाईं ओर वही bundle patch Cordis profile की 53 insert पंक्तियों में फैलता है; नीचे की बिंदुदार वापसी बताती है कि प्रकाशित पैकेज अपने आप upstream से नहीं बदलता — दोबारा build और publish करना होता है; पाद में आठ कवर किए गए क्षेत्र हैं">
 </picture>
 
-![dsh-check-pack का असली टर्मिनल रन](docs/assets/dsh-check-pack-demo.gif)
+![dsh-check-pack का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-demo.gif)
 
 *इस रिपॉज़िटरी के असली रन का एनिमेटेड रीप्ले (2026-11-21)।*
 

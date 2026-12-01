@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-check-pack-hero-en-dark.webp">
-  <img src="docs/assets/dsh-check-pack-hero-en-light.webp" width="100%" alt="Banner do dsh-check-pack: à esquerda, o nome, duas linhas de valor e o rodapé; à direita, o comando de instalação, três membros reais com a versão exata e uma pilha de cartões que se dobra num único cartão de bundle com package.json, cordis.patch.yml e checkers.json, 53 em cada, capabilities vazio e sem código em tempo de execução; o selo de verificação à direita e os oito domínios cobertos embaixo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-hero-en-light.webp" width="100%" alt="Banner do dsh-check-pack: à esquerda, o nome, duas linhas de valor e o rodapé; à direita, o comando de instalação, três membros reais com a versão exata e uma pilha de cartões que se dobra num único cartão de bundle com package.json, cordis.patch.yml e checkers.json, 53 em cada, capabilities vazio e sem código em tempo de execução; o selo de verificação à direita e os oito domínios cobertos embaixo">
 </picture>
 
 # dsh-check-pack
@@ -43,11 +43,11 @@ A lista de dependências é a lista de membros: 53 pacotes `dsh-*` com versões 
 O escopo são documentos do domínio chinês: comércio, alfândega, licitações, HSE, medicina, jurídico, governo, manufatura. Cada verificador apenas aponta diferenças dentro do material e **nunca emite uma conclusão jurídica, médica ou aduaneira**; a conclusão fica com o revisor.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-check-pack-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-check-pack-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-check-pack: oito membros com versão fixa à esquerda convergem num cartão de bundle — dependências do package.json, as 53 linhas insert do cordis.patch.yml e as 53 entradas id/name/version do checkers.json — com o portão node verify.mjs, que lança erro se as três contagens não baterem; à direita o bundle patch expande 53 linhas insert num perfil Cordis; a volta tracejada diz que a versão publicada não acompanha o upstream sozinha: é preciso reconstruir e publicar; o rodapé lista os oito domínios cobertos">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-check-pack: oito membros com versão fixa à esquerda convergem num cartão de bundle — dependências do package.json, as 53 linhas insert do cordis.patch.yml e as 53 entradas id/name/version do checkers.json — com o portão node verify.mjs, que lança erro se as três contagens não baterem; à direita o bundle patch expande 53 linhas insert num perfil Cordis; a volta tracejada diz que a versão publicada não acompanha o upstream sozinha: é preciso reconstruir e publicar; o rodapé lista os oito domínios cobertos">
 </picture>
 
-![dsh-check-pack: execução real de terminal](docs/assets/dsh-check-pack-demo.gif)
+![dsh-check-pack: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-demo.gif)
 
 *Repetição animada de uma execução real deste repositório (2026-11-21).*
 

@@ -102,6 +102,7 @@
     "url": "https://github.com/PerryLink"
   },
   "scripts": {
-    "check": "node verify.mjs"
+    "check": "node verify.mjs",
+    "check:packs": "node scripts/check-domain-packs.mjs"
   }
 }

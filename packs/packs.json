@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "source": "checkers.json",
+  "packs": {
+    "legal": {
+      "title": "法律合规",
+      "description": "合同立场、诉讼文书、证据、法条引用与合规决策台账",
+      "members": [
+        "dsh-contract-stance",
+        "dsh-evidence-check",
+        "dsh-export-ctl-check",
+        "dsh-lawcite-adapter",
+        "dsh-pleading-draft",
+        "dsh-soe-decision-check"
+      ]
+    },
+    "finance": {
+      "title": "财务与贸易",
+      "description": "报关、商品归类、原产地、信用证与费用考核台账",
+      "members": [
+        "dsh-customs-doc-check",
+        "dsh-demurrage-ledger",
+        "dsh-forecast-penalty",
+        "dsh-hs-classify",
+        "dsh-lc-doc-check",
+        "dsh-origin-rvc-check",
+        "dsh-power-loss-split",
+        "dsh-warranty-calc"
+      ]
+    },
+    "tender": {
+      "title": "招投标",
+      "description": "投标符合性、资格条件、条款摘录、评分矩阵与质疑期限",
+      "members": [
+        "dsh-bid-ca-precheck",
+        "dsh-bid-qual-check",
+        "dsh-protest-deadline",
+        "dsh-tender-extract",
+        "dsh-tender-matrix"
+      ]
+    },
+    "research": {
+      "title": "科研与教研",
+      "description": "基金申报、审稿回应、教研评估与能力培养台账",
+      "members": [
+        "dsh-essay-rubric-check",
+        "dsh-learning-gap-check",
+        "dsh-nsfc-form-check",
+        "dsh-paper-doc-adapter",
+        "dsh-review-reply-check"
+      ]
+    },
+    "gongwen": {
+      "title": "公文与政务",
+      "description": "公文格式、流转时限、档案归档、政策专报与许可办理",
+      "members": [
+        "dsh-archive-check",
+        "dsh-gongwen-flow-check",
+        "dsh-gongwen-word-check",
+        "dsh-permit-report-check",
+        "dsh-policy-brief-draft"
+      ]
+    }
+  }
+}

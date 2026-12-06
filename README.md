@@ -83,6 +83,34 @@ dsh plugin --profile <name> add dsh-check-pack
 
 **卸载**：`dsh plugin --profile web remove dsh-check-pack` 移除套件行；当初单独装过的核查器仍需逐个 `remove`。
 
+## 按域安装
+
+整包安装仍是默认方式（见上一节）：一条命令装齐 53 个核查器。如果只关心一个领域，可以用仓库自带的分域安装器——它按 `packs/packs.json` 的成员表与 `checkers.json` 的精确版本执行 `pnpm add`：
+
+```sh
+./install-pack.sh --list                  # 列出五个域及成员
+./install-pack.sh --pack legal            # 只装法律合规域的 6 个成员
+./install-pack.sh --pack finance --cwd ~/my-dsh-profile
+./install-pack.sh                         # 不带 --pack：仍全装 53 个
+```
+
+Windows PowerShell：
+
+```powershell
+.\install-pack.ps1 --list
+.\install-pack.ps1 --pack tender
+```
+
+| 域 | 说明 | 成员 | 数量 |
+|---|---|---|---|
+| `legal` 法律合规 | 合同、诉讼、证据、法条引用与合规决策 | `dsh-contract-stance`, `dsh-evidence-check`, `dsh-export-ctl-check`, `dsh-lawcite-adapter`, `dsh-pleading-draft`, `dsh-soe-decision-check` | 6 |
+| `finance` 财务与贸易 | 报关、归类、原产地、信用证与费用台账 | `dsh-customs-doc-check`, `dsh-demurrage-ledger`, `dsh-forecast-penalty`, `dsh-hs-classify`, `dsh-lc-doc-check`, `dsh-origin-rvc-check`, `dsh-power-loss-split`, `dsh-warranty-calc` | 8 |
+| `tender` 招投标 | 投标符合性、资格、条款摘录、评分矩阵与质疑期限 | `dsh-bid-ca-precheck`, `dsh-bid-qual-check`, `dsh-protest-deadline`, `dsh-tender-extract`, `dsh-tender-matrix` | 5 |
+| `research` 科研与教研 | 基金申报、审稿回应、教研评估与能力培养 | `dsh-essay-rubric-check`, `dsh-learning-gap-check`, `dsh-nsfc-form-check`, `dsh-paper-doc-adapter`, `dsh-review-reply-check` | 5 |
+| `gongwen` 公文与政务 | 公文格式、流转时限、档案归档、政策专报与许可办理 | `dsh-archive-check`, `dsh-gongwen-flow-check`, `dsh-gongwen-word-check`, `dsh-permit-report-check`, `dsh-policy-brief-draft` | 5 |
+
+`packs/packs.json` 是分域成员表的唯一来源；`node scripts/check-domain-packs.mjs` 校验每个成员都来自现有 53 个核查器、五个域之间无重复、每域 4–8 个，并核对安装器与本节是否仍与该表一致。
+
 ## 核心能力
 
 - **一条命令，53 个核查器** —— 不用逐个 `add`：`cordis.patch.yml` 一层 `insert` 写入 53 行，装一个包等于装齐整套。
@@ -251,6 +279,7 @@ dsh plugin --profile <name> add dsh-check-pack
 
 ```sh
 node verify.mjs              # 53 行 / 53 个依赖 / 版本对齐；CI 同款
+node scripts/check-domain-packs.mjs   # 五个域包：成员存在、无重复、4–8 个、与安装器/README 一致
 node build.mjs               # 仅在工作区（../../checkers 存在）重建三个清单文件
 npm pack --dry-run           # 检查发布内容（CI 也会跑）
 python scripts/gen-readme-assets.py   # 重新生成配图（Python + Pillow）
@@ -265,6 +294,9 @@ python scripts/gen-readme-assets.py   # 重新生成配图（Python + Pillow）
 | `package.json` | npm 元数据 + 53 个精确依赖 + bundle manifest |
 | `cordis.patch.yml` | 安装时插入的 53 行（生成物） |
 | `checkers.json` | 53 个核查器的 `id` / `name` / `version` 清单（生成物） |
+| `packs/packs.json` | legal / finance / tender / research / gongwen 五个域包的成员表 |
+| `install-pack.sh` / `install-pack.ps1` | 分域安装器：`--pack` 只装一个域，`--list` 列出，默认全装 |
+| `scripts/check-domain-packs.mjs` | 分域成员表的一致性门禁 |
 | `build.mjs` | 从 `../../checkers` 重建上述三个文件 |
 | `verify.mjs` | 一致性门禁：53 / 53 / 53 + 版本对齐 |
 | `.github/workflows/ci.yml` | Node 22 上 verify + pack dry-run |

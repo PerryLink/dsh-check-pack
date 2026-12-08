@@ -1,22 +1,25 @@
 #!/usr/bin/env sh
-# Install one domain pack, or all checkers, at the versions pinned in checkers.json.
+# Install one domain pack, or all 53 checkers, as real DSH bundles.
+# Each member is installed with `dsh plugin add name@version`, so the profile's
+# bundle selection and cordis patch are handled by DSH itself. The old
+# `pnpm add` path never selected the bundle and therefore did not insert rows.
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PACK=
 LIST=0
-TARGET=$PWD
+PROFILE=${DSH_PROFILE:-web}
 
 usage() {
   cat <<'EOF'
 Usage: ./install-pack.sh [options]
 
-  --pack <name>   install only one domain pack
-  --list          list domain packs and their members
-  --cwd <dir>     run pnpm add in <dir> (default: current directory)
-  -h, --help      show this help
+  --pack <name>      install only one domain pack
+  --list             list domain packs and their members
+  --profile <name>   DSH profile to install into (default: $DSH_PROFILE or web)
+  -h, --help         show this help
 
-Without --pack, installs all checkers at the versions pinned in checkers.json.
+Without --pack, installs all 53 checkers at the versions pinned in checkers.json.
 EOF
 }
 
@@ -31,14 +34,18 @@ while [ $# -gt 0 ]; do
       PACK=${1#*=}
       shift
       ;;
+    --profile)
+      [ $# -ge 2 ] || { echo "install-pack: --profile needs a value" >&2; exit 2; }
+      PROFILE=$2
+      shift 2
+      ;;
+    --profile=*)
+      PROFILE=${1#*=}
+      shift
+      ;;
     --list)
       LIST=1
       shift
-      ;;
-    --cwd)
-      [ $# -ge 2 ] || { echo "install-pack: --cwd needs a value" >&2; exit 2; }
-      TARGET=$2
-      shift 2
       ;;
     -h|--help)
       usage
@@ -52,8 +59,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-[ -d "$TARGET" ] || { echo "install-pack: not a directory: $TARGET" >&2; exit 2; }
-command -v pnpm >/dev/null 2>&1 || { echo "install-pack: pnpm is required" >&2; exit 2; }
+[ -n "$PROFILE" ] || { echo "install-pack: empty profile" >&2; exit 2; }
+command -v node >/dev/null 2>&1 || { echo "install-pack: node is required" >&2; exit 2; }
 
 SPECS=$(node --input-type=module - "$ROOT" "$PACK" "$LIST" <<'NODE'
 import { readFileSync } from 'node:fs'
@@ -74,7 +81,7 @@ if (list === '1') {
 }
 
 if (pack && !ids.includes(pack)) {
-  console.error(`install-pack: unknown pack \"${pack}\" (choose: ${ids.join(', ')})`)
+  console.error(`install-pack: unknown pack "${pack}" (choose: ${ids.join(', ')})`)
   process.exit(2)
 }
 
@@ -95,6 +102,29 @@ if [ "$LIST" -eq 1 ]; then
   exit 0
 fi
 
-cd "$TARGET"
-echo "install-pack: pnpm add in $TARGET"
-pnpm add $SPECS
+command -v dsh >/dev/null 2>&1 || { echo "install-pack: dsh is required (install DeepSeek Harness first)" >&2; exit 2; }
+
+if [ -z "$PACK" ]; then
+  echo "install-pack: no --pack given; installing all 53 checkers into profile $PROFILE"
+else
+  echo "install-pack: installing pack $PACK into profile $PROFILE"
+fi
+
+failed=
+count=0
+while IFS= read -r spec; do
+  [ -n "$spec" ] || continue
+  count=$((count + 1))
+  echo "== dsh plugin --profile $PROFILE add $spec"
+  if ! dsh plugin --profile "$PROFILE" add "$spec"; then
+    failed="$failed $spec"
+  fi
+done <<EOF
+$SPECS
+EOF
+
+if [ -n "$failed" ]; then
+  echo "install-pack: these failed, install them manually:$failed" >&2
+  exit 1
+fi
+echo "install-pack: installed $count packages into profile $PROFILE"

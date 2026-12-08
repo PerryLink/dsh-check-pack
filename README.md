@@ -85,13 +85,13 @@ dsh plugin --profile <name> add dsh-check-pack
 
 ## 按域安装
 
-整包安装仍是默认方式（见上一节）：一条命令装齐 53 个核查器。如果只关心一个领域，可以用仓库自带的分域安装器——它按 `packs/packs.json` 的成员表与 `checkers.json` 的精确版本执行 `pnpm add`：
+整包安装是可选的全量入口（见上一节）：一条命令装齐 53 个核查器。如果只关心一个领域，用分域安装器——它按 `packs/packs.json` 的成员表与 `checkers.json` 的精确版本，逐个执行真正的 bundle 安装（`dsh plugin add`，会写入 profile 的 bundle 选择并应用 Cordis patch）：
 
 ```sh
-./install-pack.sh --list                  # 列出五个域及成员
-./install-pack.sh --pack legal            # 只装法律合规域的 6 个成员
-./install-pack.sh --pack finance --cwd ~/my-dsh-profile
-./install-pack.sh                         # 不带 --pack：仍全装 53 个
+./install-pack.sh --list                        # 列出十个域及成员
+./install-pack.sh --pack legal                  # 只装法律合规域的 5 个成员
+./install-pack.sh --pack finance --profile web  # 指定 profile（默认取 $DSH_PROFILE 或 web）
+./install-pack.sh                               # 不带 --pack：仍全装 53 个
 ```
 
 Windows PowerShell：
@@ -103,13 +103,18 @@ Windows PowerShell：
 
 | 域 | 说明 | 成员 | 数量 |
 |---|---|---|---|
-| `legal` 法律合规 | 合同、诉讼、证据、法条引用与合规决策 | `dsh-contract-stance`, `dsh-evidence-check`, `dsh-export-ctl-check`, `dsh-lawcite-adapter`, `dsh-pleading-draft`, `dsh-soe-decision-check` | 6 |
-| `finance` 财务与贸易 | 报关、归类、原产地、信用证与费用台账 | `dsh-customs-doc-check`, `dsh-demurrage-ledger`, `dsh-forecast-penalty`, `dsh-hs-classify`, `dsh-lc-doc-check`, `dsh-origin-rvc-check`, `dsh-power-loss-split`, `dsh-warranty-calc` | 8 |
-| `tender` 招投标 | 投标符合性、资格、条款摘录、评分矩阵与质疑期限 | `dsh-bid-ca-precheck`, `dsh-bid-qual-check`, `dsh-protest-deadline`, `dsh-tender-extract`, `dsh-tender-matrix` | 5 |
+| `legal` 法律合规 | 合同、诉讼、证据、法条引用与出口合规 | `dsh-contract-stance`, `dsh-evidence-check`, `dsh-export-ctl-check`, `dsh-lawcite-adapter`, `dsh-pleading-draft` | 5 |
+| `finance` 财务与贸易 | 报关、归类、原产地、信用证、费用考核与铁路运输台账 | `dsh-customs-doc-check`, `dsh-demurrage-ledger`, `dsh-forecast-penalty`, `dsh-hs-classify`, `dsh-lc-doc-check`, `dsh-origin-rvc-check`, `dsh-railway-window`, `dsh-warranty-calc` | 8 |
+| `tender` 招投标 | 投标符合性、资格条件、条款摘录、评分矩阵与质疑期限 | `dsh-bid-ca-precheck`, `dsh-bid-qual-check`, `dsh-protest-deadline`, `dsh-tender-extract`, `dsh-tender-matrix` | 5 |
 | `research` 科研与教研 | 基金申报、审稿回应、教研评估与能力培养 | `dsh-essay-rubric-check`, `dsh-learning-gap-check`, `dsh-nsfc-form-check`, `dsh-paper-doc-adapter`, `dsh-review-reply-check` | 5 |
 | `gongwen` 公文与政务 | 公文格式、流转时限、档案归档、政策专报与许可办理 | `dsh-archive-check`, `dsh-gongwen-flow-check`, `dsh-gongwen-word-check`, `dsh-permit-report-check`, `dsh-policy-brief-draft` | 5 |
+| `hse` 安全与应急 | 危化品、隐患、应急预案、演练、工作票与劳保配置 | `dsh-aqua-input-check`, `dsh-drill-script-check`, `dsh-emergency-plan`, `dsh-hazchem-check`, `dsh-hidden-risk-map`, `dsh-power-loss-split`, `dsh-power-ticket-check`, `dsh-safety-brief-check` | 8 |
+| `construction` 工程建设 | 环评导则、HAZOP、监理日志、土壤地下水与劳保计划 | `dsh-eia-guide-check`, `dsh-guard-plan-qc`, `dsh-hazplan-check`, `dsh-site-log-check`, `dsh-soilwater-check` | 5 |
+| `quality` 质量与制造 | FMEA、PPAP、SPC、在线点评、项目文件链与维修结算 | `dsh-fmea-table-check`, `dsh-ota-review-check`, `dsh-pipeline-check`, `dsh-ppap-check`, `dsh-repair-order-qc`, `dsh-spc-gbt-adapter` | 6 |
+| `medical` 医疗病案 | 病案首页、护理记录与 ICD 编码配对核对 | `dsh-icd-rule-check`, `dsh-medrec-qc`, `dsh-nurse-record-check` | 3 |
+| `governance` 治理与规程 | 三重一大、作业规程同步与规则库自检 | `dsh-rulefile-check`, `dsh-soe-decision-check`, `dsh-sop-sync-check` | 3 |
 
-`packs/packs.json` 是分域成员表的唯一来源；`node scripts/check-domain-packs.mjs` 校验每个成员都来自现有 53 个核查器、五个域之间无重复、每域 4–8 个，并核对安装器与本节是否仍与该表一致。
+`packs/packs.json` 是分域成员表的唯一来源；`node scripts/check-domain-packs.mjs` 校验每个成员都来自现有 53 个核查器、十个域之间无重复、每域 3–8 个，并核对安装器与本节是否仍与该表一致。本包已从 `dsh-kit` 的默认名册标记为 opt-in：默认安装不会自动装 53 个核查器，只有显式 `--include-checkers` 或安装本包才会全量进入。
 
 ## 核心能力
 

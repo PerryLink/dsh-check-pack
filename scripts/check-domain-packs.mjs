@@ -10,8 +10,8 @@ const fail = (message) => {
   throw new Error('domain packs: ' + message)
 }
 
-const REQUIRED_PACKS = ['legal', 'finance', 'tender', 'research', 'gongwen']
-const MIN_MEMBERS = 4
+const REQUIRED_PACKS = ['legal', 'finance', 'tender', 'research', 'gongwen', 'hse', 'construction', 'quality', 'medical', 'governance']
+const MIN_MEMBERS = 3
 const MAX_MEMBERS = 8
 const tick = String.fromCharCode(96)
 
@@ -65,12 +65,14 @@ const installerChecks = [
   [shellInstaller, 'install-pack.sh', 'checkers.json'],
   [shellInstaller, 'install-pack.sh', '--pack'],
   [shellInstaller, 'install-pack.sh', '--list'],
-  [shellInstaller, 'install-pack.sh', 'pnpm add'],
+  [shellInstaller, 'install-pack.sh', 'dsh plugin'],
+  [shellInstaller, 'install-pack.sh', '--profile'],
   [pwshInstaller, 'install-pack.ps1', 'packs/packs.json'],
   [pwshInstaller, 'install-pack.ps1', 'checkers.json'],
   [pwshInstaller, 'install-pack.ps1', '--pack'],
   [pwshInstaller, 'install-pack.ps1', '--list'],
-  [pwshInstaller, 'install-pack.ps1', 'pnpm add']
+  [pwshInstaller, 'install-pack.ps1', 'dsh plugin'],
+  [pwshInstaller, 'install-pack.ps1', '--profile']
 ]
 for (const [text, file, needle] of installerChecks) {
   if (!text.includes(needle)) fail(file + ' does not reference ' + needle)

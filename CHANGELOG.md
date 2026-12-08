@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-08
+
+- Domain packs: expand from five to ten packs covering all 53 checkers (adds hse, construction, quality, medical, governance and rebalances finance/legal), so a user who needs one domain never has to install the all-in-one layer.
+- Installers: install-pack.sh / install-pack.ps1 now call dsh plugin add name@version instead of pnpm add; the old path added packages to the profile but never selected the bundle or applied its Cordis patch, so the domain rows did not load. Add --profile (defaults to DSH_PROFILE or web) and remove --cwd.
+- Marked the package as opt-in in the dsh-kit roster: the default starter no longer pulls all 53 checkers.
+
 ## [0.2.5] - 2026-12-05
 
 - Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.

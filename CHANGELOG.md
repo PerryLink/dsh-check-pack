@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-12
+
+- Compatibility: verify against DeepSeek Harness 0.3.0-alpha.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-alpha.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
+
 ## [0.2.6] - 2026-12-08
 
 - Domain packs: expand from five to ten packs covering all 53 checkers (adds hse, construction, quality, medical, governance and rebalances finance/legal), so a user who needs one domain never has to install the all-in-one layer.

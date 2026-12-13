@@ -83,6 +83,39 @@ O escopo são documentos do domínio chinês: comércio, alfândega, licitaçõe
 
 **Desinstalar**: `dsh plugin --profile web remove dsh-check-pack` remove a linha da suíte; os verificadores que você instalou separadamente precisam do próprio `remove`.
 
+## Instalação por domínio
+
+A instalação da suite completa é a entrada opcional para tudo (ver a secção anterior): um comando instala os 53 verificadores. Se só lhe interessa um campo, use o instalador por domínio — percorre a tabela de membros de `packs/packs.json` e as versões exatas de `checkers.json`, e executa uma instalação de bundle real (`dsh plugin add`, que escreve a seleção de bundles do perfil e aplica o patch Cordis) para cada membro:
+
+```sh
+./install-pack.sh --list                        # lista os dez domínios e os seus membros
+./install-pack.sh --pack legal                  # instala apenas os 5 membros de conformidade jurídica
+./install-pack.sh --pack finance --profile web  # escolhe um perfil (por omissão $DSH_PROFILE ou web)
+./install-pack.sh                               # sem --pack: continua a instalar os 53
+```
+
+Windows PowerShell:
+
+```powershell
+.\install-pack.ps1 --list
+.\install-pack.ps1 --pack tender
+```
+
+| Domínio | O que cobre | Membros | Quantidade |
+|---|---|---|---|
+| `legal` Jurídico e conformidade | contratos, litígios, provas, citações legais e conformidade de exportação | `dsh-contract-stance`, `dsh-evidence-check`, `dsh-export-ctl-check`, `dsh-lawcite-adapter`, `dsh-pleading-draft` | 5 |
+| `finance` Finanças e comércio | alfândega, classificação, origem, cartas de crédito, avaliação de custos e registos ferroviários | `dsh-customs-doc-check`, `dsh-demurrage-ledger`, `dsh-forecast-penalty`, `dsh-hs-classify`, `dsh-lc-doc-check`, `dsh-origin-rvc-check`, `dsh-railway-window`, `dsh-warranty-calc` | 8 |
+| `tender` Concursos e licitações | conformidade de propostas, qualificação, extratos de cláusulas, matrizes de pontuação e prazos de impugnação | `dsh-bid-ca-precheck`, `dsh-bid-qual-check`, `dsh-protest-deadline`, `dsh-tender-extract`, `dsh-tender-matrix` | 5 |
+| `research` Investigação e ensino | candidaturas a financiamento, respostas a revisores, avaliação letiva e desenvolvimento de capacidades | `dsh-essay-rubric-check`, `dsh-learning-gap-check`, `dsh-nsfc-form-check`, `dsh-paper-doc-adapter`, `dsh-review-reply-check` | 5 |
+| `gongwen` Documentos oficiais e governo | formatação de documentos oficiais, prazos de circulação, arquivo, relatórios de políticas e licenças | `dsh-archive-check`, `dsh-gongwen-flow-check`, `dsh-gongwen-word-check`, `dsh-permit-report-check`, `dsh-policy-brief-draft` | 5 |
+| `hse` Segurança e emergências | produtos químicos perigosos, riscos ocultos, planos de emergência, simulacros, licenças de trabalho e EPI | `dsh-aqua-input-check`, `dsh-drill-script-check`, `dsh-emergency-plan`, `dsh-hazchem-check`, `dsh-hidden-risk-map`, `dsh-power-loss-split`, `dsh-power-ticket-check`, `dsh-safety-brief-check` | 8 |
+| `construction` Construção | guias de AIA, HAZOP, registos de fiscalização, solo/águas subterrâneas e planos de proteção laboral | `dsh-eia-guide-check`, `dsh-guard-plan-qc`, `dsh-hazplan-check`, `dsh-site-log-check`, `dsh-soilwater-check` | 5 |
+| `quality` Qualidade e fabricação | FMEA, PPAP, SPC, revisão em direto, cadeias documentais de projeto e liquidação de reparações | `dsh-fmea-table-check`, `dsh-ota-review-check`, `dsh-pipeline-check`, `dsh-ppap-check`, `dsh-repair-order-qc`, `dsh-spc-gbt-adapter` | 6 |
+| `medical` Registos médicos | capas de processos clínicos, registos de enfermagem e pares de codificação CID | `dsh-icd-rule-check`, `dsh-medrec-qc`, `dsh-nurse-record-check` | 3 |
+| `governance` Governação e procedimentos | decisões maiores, sincronização de procedimentos e autoverificações do pacote de regras | `dsh-rulefile-check`, `dsh-soe-decision-check`, `dsh-sop-sync-check` | 3 |
+
+`packs/packs.json` é a única fonte de verdade da tabela de membros por domínio; `node scripts/check-domain-packs.mjs` verifica que cada membro vem dos 53 verificadores atuais, que nenhum membro aparece em dois domínios, que cada domínio tem 3–8 membros e que os instaladores e esta secção continuam de acordo com essa tabela. O pacote está marcado como opt-in no roster por omissão do `dsh-kit`: uma instalação por omissão não traz os 53 verificadores; só um `--include-checkers` explícito ou instalar este pacote traz a suite completa.
+
 ## Capacidades principais
 
 - **Um comando, 53 verificadores** — sem `add` um por um: um `insert` em `cordis.patch.yml` traz as 53 linhas, então instalar um pacote instala a suíte inteira.

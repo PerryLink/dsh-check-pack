@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the English, Spanish, Portuguese and Hindi READMEs now carry the per-domain install section (`install-pack.sh` / `install-pack.ps1`, the ten-domain member table and the `packs.json` source-of-truth note) that only the Chinese README had. All five READMEs now share 14 `## ` sections, so the five-language structure is consistent again. Docs only, no package bump.
+
 ## [0.2.11] - 2026-12-13
 
 ### Changed

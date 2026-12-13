@@ -83,6 +83,39 @@ dsh plugin --profile <name> add dsh-check-pack
 
 **अनइंस्टॉल**: `dsh plugin --profile web remove dsh-check-pack` सूट पंक्ति हटाता है; अलग से इंस्टॉल किए जाँचकर्ताओं के लिए अलग `remove` चाहिए।
 
+## डोमेन के अनुसार इंस्टॉल
+
+पूरी सूट इंस्टॉल एक वैकल्पिक सर्व-समावेशी प्रवेश है (पिछला खंड देखें): एक कमांड से सभी 53 चेकर इंस्टॉल हो जाते हैं। अगर आपको केवल एक क्षेत्र में दिलचस्पी है, तो प्रति-डोमेन इंस्टॉलर इस्तेमाल करें — यह `packs/packs.json` की सदस्य तालिका और `checkers.json` के सटीक संस्करणों के अनुसार हर सदस्य के लिए वास्तविक bundle इंस्टॉल (`dsh plugin add`, जो profile का bundle चयन लिखता है और Cordis patch लागू करता है) चलाता है:
+
+```sh
+./install-pack.sh --list                        # दस डोमेन और उनके सदस्य सूचीबद्ध करें
+./install-pack.sh --pack legal                  # केवल कानूनी-अनुपालन के 5 सदस्य इंस्टॉल करें
+./install-pack.sh --pack finance --profile web  # profile चुनें (डिफ़ॉल्ट $DSH_PROFILE या web)
+./install-pack.sh                               # --pack के बिना: फिर भी सभी 53 इंस्टॉल
+```
+
+Windows PowerShell:
+
+```powershell
+.\install-pack.ps1 --list
+.\install-pack.ps1 --pack tender
+```
+
+| डोमेन | विवरण | सदस्य | संख्या |
+|---|---|---|---|
+| `legal` कानूनी और अनुपालन | अनुबंध, मुकदमे, साक्ष्य, कानूनी उद्धरण और निर्यात अनुपालन | `dsh-contract-stance`, `dsh-evidence-check`, `dsh-export-ctl-check`, `dsh-lawcite-adapter`, `dsh-pleading-draft` | 5 |
+| `finance` वित्त और व्यापार | सीमा शुल्क, वर्गीकरण, मूल, साख-पत्र, लागत मूल्यांकन और रेल माल ढुलाई बही | `dsh-customs-doc-check`, `dsh-demurrage-ledger`, `dsh-forecast-penalty`, `dsh-hs-classify`, `dsh-lc-doc-check`, `dsh-origin-rvc-check`, `dsh-railway-window`, `dsh-warranty-calc` | 8 |
+| `tender` निविदा और बोली | बोली अनुपालन, योग्यता, खंड उद्धरण, स्कोरिंग मैट्रिक्स और चुनौती समय-सीमा | `dsh-bid-ca-precheck`, `dsh-bid-qual-check`, `dsh-protest-deadline`, `dsh-tender-extract`, `dsh-tender-matrix` | 5 |
+| `research` अनुसंधान और शिक्षण | अनुदान आवेदन, समीक्षा उत्तर, शिक्षण मूल्यांकन और क्षमता विकास | `dsh-essay-rubric-check`, `dsh-learning-gap-check`, `dsh-nsfc-form-check`, `dsh-paper-doc-adapter`, `dsh-review-reply-check` | 5 |
+| `gongwen` सरकारी दस्तावेज़ और प्रशासन | सरकारी दस्तावेज़ प्रारूप, परिचालन समय-सीमा, अभिलेखन, नीति ब्रीफ़ और अनुमतियाँ | `dsh-archive-check`, `dsh-gongwen-flow-check`, `dsh-gongwen-word-check`, `dsh-permit-report-check`, `dsh-policy-brief-draft` | 5 |
+| `hse` सुरक्षा और आपातकाल | खतरनाक रसायन, छिपे जोखिम, आपातकालीन योजनाएँ, अभ्यास, कार्य परमिट और सुरक्षा उपकरण | `dsh-aqua-input-check`, `dsh-drill-script-check`, `dsh-emergency-plan`, `dsh-hazchem-check`, `dsh-hidden-risk-map`, `dsh-power-loss-split`, `dsh-power-ticket-check`, `dsh-safety-brief-check` | 8 |
+| `construction` निर्माण | EIA दिशानिर्देश, HAZOP, पर्यवेक्षण लॉग, मिट्टी/भूजल और श्रम-सुरक्षा योजनाएँ | `dsh-eia-guide-check`, `dsh-guard-plan-qc`, `dsh-hazplan-check`, `dsh-site-log-check`, `dsh-soilwater-check` | 5 |
+| `quality` गुणवत्ता और विनिर्माण | FMEA, PPAP, SPC, लाइव समीक्षा, परियोजना दस्तावेज़ श्रृंखला और मरम्मत निपटान | `dsh-fmea-table-check`, `dsh-ota-review-check`, `dsh-pipeline-check`, `dsh-ppap-check`, `dsh-repair-order-qc`, `dsh-spc-gbt-adapter` | 6 |
+| `medical` चिकित्सा रिकॉर्ड | चिकित्सा रिकॉर्ड मुखपृष्ठ, नर्सिंग रिकॉर्ड और ICD कोडिंग जोड़े | `dsh-icd-rule-check`, `dsh-medrec-qc`, `dsh-nurse-record-check` | 3 |
+| `governance` शासन और प्रक्रियाएँ | प्रमुख निर्णय, प्रक्रिया समन्वय और नियम-पैक स्व-जाँच | `dsh-rulefile-check`, `dsh-soe-decision-check`, `dsh-sop-sync-check` | 3 |
+
+`packs/packs.json` प्रति-डोमेन सदस्य तालिका का एकमात्र स्रोत है; `node scripts/check-domain-packs.mjs` जाँचता है कि हर सदस्य मौजूदा 53 चेकर में से है, कोई सदस्य दो डोमेन में नहीं है, हर डोमेन में 3–8 सदस्य हैं, और दोनों इंस्टॉलर तथा यह खंड उस तालिका से अभी भी मेल खाते हैं। यह पैकेज `dsh-kit` के डिफ़ॉल्ट roster में opt-in के रूप में चिह्नित है: डिफ़ॉल्ट इंस्टॉल 53 चेकर नहीं लाता; केवल स्पष्ट `--include-checkers` या यह पैकेज इंस्टॉल करने से पूरी सूट आती है।
+
 ## मुख्य क्षमताएँ
 
 - **एक कमांड, 53 जाँचकर्ता** — एक-एक `add` नहीं: `cordis.patch.yml` में एक `insert` सभी 53 पंक्तियाँ लाता है, इसलिए एक पैकेज इंस्टॉल करने से पूरा सूट आ जाता है।

@@ -83,6 +83,39 @@ Coverage is China-domain documents: trade, customs, bids, HSE, medical, legal, g
 
 **Uninstall**: `dsh plugin --profile web remove dsh-check-pack` removes the suite row; checkers you installed individually still need their own `remove`.
 
+## Install by domain
+
+The whole-suite install is the optional all-in entry (see the previous section): one command installs all 53 checkers. If you only care about one field, use the per-domain installer — it walks the member table in `packs/packs.json` and the exact versions in `checkers.json`, and runs a real bundle install (`dsh plugin add`, which writes the profile's bundle selection and applies the Cordis patch) for each member:
+
+```sh
+./install-pack.sh --list                        # list the ten domains and their members
+./install-pack.sh --pack legal                  # install only the 5 legal-compliance members
+./install-pack.sh --pack finance --profile web  # pick a profile (defaults to $DSH_PROFILE or web)
+./install-pack.sh                               # no --pack: still installs all 53
+```
+
+Windows PowerShell:
+
+```powershell
+.\install-pack.ps1 --list
+.\install-pack.ps1 --pack tender
+```
+
+| Domain | What it covers | Members | Count |
+|---|---|---|---|
+| `legal` Legal & compliance | contracts, litigation, evidence, statutory citations and export compliance | `dsh-contract-stance`, `dsh-evidence-check`, `dsh-export-ctl-check`, `dsh-lawcite-adapter`, `dsh-pleading-draft` | 5 |
+| `finance` Finance & trade | customs, classification, origin, letters of credit, cost assessment and rail freight ledgers | `dsh-customs-doc-check`, `dsh-demurrage-ledger`, `dsh-forecast-penalty`, `dsh-hs-classify`, `dsh-lc-doc-check`, `dsh-origin-rvc-check`, `dsh-railway-window`, `dsh-warranty-calc` | 8 |
+| `tender` Tenders & bids | bid compliance, qualification, clause extracts, scoring matrices and challenge deadlines | `dsh-bid-ca-precheck`, `dsh-bid-qual-check`, `dsh-protest-deadline`, `dsh-tender-extract`, `dsh-tender-matrix` | 5 |
+| `research` Research & teaching | grant applications, review replies, teaching evaluation and capability development | `dsh-essay-rubric-check`, `dsh-learning-gap-check`, `dsh-nsfc-form-check`, `dsh-paper-doc-adapter`, `dsh-review-reply-check` | 5 |
+| `gongwen` Official documents & government | official-document formatting, circulation deadlines, archiving, policy briefs and permits | `dsh-archive-check`, `dsh-gongwen-flow-check`, `dsh-gongwen-word-check`, `dsh-permit-report-check`, `dsh-policy-brief-draft` | 5 |
+| `hse` Safety & emergency | hazardous chemicals, hidden risks, emergency plans, drills, work permits and PPE | `dsh-aqua-input-check`, `dsh-drill-script-check`, `dsh-emergency-plan`, `dsh-hazchem-check`, `dsh-hidden-risk-map`, `dsh-power-loss-split`, `dsh-power-ticket-check`, `dsh-safety-brief-check` | 8 |
+| `construction` Construction | EIA guidelines, HAZOP, supervision logs, soil/groundwater and labour-protection plans | `dsh-eia-guide-check`, `dsh-guard-plan-qc`, `dsh-hazplan-check`, `dsh-site-log-check`, `dsh-soilwater-check` | 5 |
+| `quality` Quality & manufacturing | FMEA, PPAP, SPC, live review, project document chains and repair settlement | `dsh-fmea-table-check`, `dsh-ota-review-check`, `dsh-pipeline-check`, `dsh-ppap-check`, `dsh-repair-order-qc`, `dsh-spc-gbt-adapter` | 6 |
+| `medical` Medical records | medical-record front pages, nursing records and ICD coding pairs | `dsh-icd-rule-check`, `dsh-medrec-qc`, `dsh-nurse-record-check` | 3 |
+| `governance` Governance & procedures | major decisions, procedure synchronisation and rule-pack self-checks | `dsh-rulefile-check`, `dsh-soe-decision-check`, `dsh-sop-sync-check` | 3 |
+
+`packs/packs.json` is the single source of truth for the per-domain member table; `node scripts/check-domain-packs.mjs` checks that every member comes from the current 53 checkers, that no member appears in two domains, that each domain holds 3–8 members, and that both the installers and this section still agree with that table. The package is marked opt-in in `dsh-kit`'s default roster: a default install does not pull in the 53 checkers; only an explicit `--include-checkers` or installing this package brings the whole suite in.
+
 ## Core capabilities
 
 - **One command, 53 checkers** — no per-checker `add`: one `insert` in `cordis.patch.yml` brings all 53 rows in, so installing one package installs the whole suite.

@@ -49,9 +49,9 @@ dsh plugin --profile <name> add dsh-check-pack
 
 ## 三步上手
 
-![dsh-check-pack 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-demo.gif)
+![dsh-check-pack 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-demo.gif)
 
-*本仓库真实运行的动图回放（2026-11-21）。*
+*示意动图（Illustrative mockup，2026-11-21 由真实命令输出渲染；不是真实截图）。*
 
 1. **安装**（三选一）：
 

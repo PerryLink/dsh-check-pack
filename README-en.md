@@ -49,9 +49,9 @@ Coverage is China-domain documents: trade, customs, bids, HSE, medical, legal, g
 
 ## Three-step setup
 
-![dsh-check-pack: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-demo.gif)
+![dsh-check-pack: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-demo.gif)
 
-*Animated replay of a real run in this repository (2026-11-21).*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot). (2026-11-21).*
 
 1. **Install** (pick one channel):
 

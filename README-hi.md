@@ -51,6 +51,12 @@ dsh plugin --profile <name> add dsh-check-pack
 
 *इस रिपॉज़िटरी के इलस्ट्रेटिव मॉकअप का एनिमेटेड रीप्ले (2026-11-21)।*
 
+**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13 को अलग `DSH_HOME` में `dsh plugin --profile web add` से इस पैकेज को इंस्टॉल करके `dsh web` से कैप्चर किया गया: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम, संस्करण और कंपोनेंट स्थिति `53 total · 53 running` दिखती है):
+
+![dsh-check-pack का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम Check Pack, संस्करण v0.2.12 और कंपोनेंट स्थिति 53 total · 53 running दिखती है](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-plugins-card-2026-12-13.png)
+
+*यह छवि DSH वेब UI का वास्तविक स्क्रीनशॉट है, रेंडर नहीं; ऊपर की पुरानी छवियाँ इलस्ट्रेटिव मॉकअप ही हैं।*
+
 ## तीन चरणों में शुरुआत
 
 1. **इंस्टॉल करें** (एक चैनल चुनें):

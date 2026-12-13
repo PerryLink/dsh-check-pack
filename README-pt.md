@@ -51,6 +51,12 @@ O escopo são documentos do domínio chinês: comércio, alfândega, licitaçõe
 
 *Repetição animada de uma mockup ilustrativo (saída real renderizada) deste repositório (2026-11-21).*
 
+**Captura real da interface web do DSH** (capturada em 2026-12-13 com `dsh web` após instalar este pacote em um `DSH_HOME` isolado via `dsh plugin --profile web add`: a página de detalhes do plugin em Plugins → Installed, com o nome, a versão e o estado dos componentes `53 total · 53 running`):
+
+![captura real da interface web do DSH para dsh-check-pack: a página de detalhes do plugin em Plugins → Installed, com o nome Check Pack, a versão v0.2.12 e o estado dos componentes 53 total · 53 running](https://raw.githubusercontent.com/PerryLink/dsh-check-pack/main/docs/assets/dsh-check-pack-plugins-card-2026-12-13.png)
+
+*Esta imagem é uma captura real da interface web do DSH, não um render; as imagens anteriores continuam sendo mockups ilustrativos.*
+
 ## Instalação em três passos
 
 1. **Instalar** (escolha um canal):

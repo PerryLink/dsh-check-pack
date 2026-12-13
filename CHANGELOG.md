@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.12] - 2026-12-13
+
+### Changed
+
+- Images: add a **real DSH Web UI screenshot** of the installed plugin — the Plugins → Installed detail page captured from an isolated `DSH_HOME` (`dsh plugin --profile web add`, then `dsh web`), showing the name, version and the `53 total · 53 running` component status. All five READMEs link `docs/assets/dsh-check-pack-plugins-card-2026-12-13.png`; the existing demo image keeps its illustrative-mockup label. `capture.json` and `screenshots.json` record the real capture (command, selectors, assertions, SHA-256). No code/API change.
+
 ### Fixed
 
 - Docs: the English, Spanish, Portuguese and Hindi READMEs now carry the per-domain install section (`install-pack.sh` / `install-pack.ps1`, the ten-domain member table and the `packs.json` source-of-truth note) that only the Chinese README had. All five READMEs now share 14 `## ` sections, so the five-language structure is consistent again. Docs only, no package bump.

@@ -1,0 +1,49 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-check-pack",
+  "kind": "real-dsh-web-ui",
+  "real": true,
+  "captured_at": "2026-12-13T22:56:24+08:00",
+  "host": {
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+    "viewport": "1440x900",
+    "device_scale_factor": 1
+  },
+  "install": {
+    "command": "DSH_HOME=<isolated mktemp dir> dsh plugin --profile web add --registry=https://registry.npmjs.org file:/mnt/d/Projects/dsh/plugins/dsh-check-pack",
+    "flavor": "file: local path (pnpm pack + registry deps)",
+    "profile": "web",
+    "isolation": "fresh mktemp DSH_HOME per run; the root ~/.dsh is never written; token is read from the server log and never echoed"
+  },
+  "serve": {
+    "command": "DSH_HOME=<same isolated dir> dsh web --no-open --port <port>"
+  },
+  "capture": {
+    "url": "http://127.0.0.1:<port>/?token=<redacted>",
+    "selector_path": [
+      "button.CHBlSW_panelRow (text \"Plugins\")",
+      "[data-plugin-package=\"dsh-check-pack\"]",
+      "detail page: .yiI2Ha_pageBody (scrolled 62px) ; .yiI2Ha_sectionHead .yiI2Ha_sectionCount"
+    ],
+    "screenshot": "docs/assets/dsh-check-pack-plugins-card-2026-12-13.png",
+    "screenshot_sha256": "90dfb6a2428ac0a23f1891d1a4cb32429fce803f782941ca73fac8e2d9c29dc3"
+  },
+  "assertions": {
+    "installed_card_present": true,
+    "detail_page_url": "plugin dsh-check-pack detail",
+    "display_name": "Check Pack",
+    "version_badge": "v0.2.12",
+    "components": "53 total · 53 running",
+    "current_version_text": "Current version | 0.2.12",
+    "components_total": 53,
+    "components_running": 53,
+    "png": "1440x900",
+    "png_bytes": 93692,
+    "page_errors": []
+  },
+  "screenshots": [
+    "docs/assets/dsh-check-pack-plugins-card-2026-12-13.png"
+  ]
+}

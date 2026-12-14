@@ -16,7 +16,7 @@
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.3%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-check-pack?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-check-pack)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-check-pack/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-check-pack/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -142,7 +142,7 @@ Windows PowerShell:
 | `dsh.manifestVersion` | `1` | bundle manifest संस्करण |
 | `dsh.bundle.patch` | `./cordis.patch.yml` | इंस्टॉल पर लागू bundle पैच |
 | `dsh.capabilities` | `[]` | होस्ट से कोई क्षमता नहीं माँगता |
-| `engines.dsh` | `>=0.2.3-0 <0.3.0` | रनटाइम सीमा |
+| `engines.dsh` | `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` | रनटाइम सीमा |
 | `engines.node` | `^22.19.0 \|\| >=24.0.0` | Node सीमा |
 | `dependencies` | 53 सटीक संस्करण | सूट सदस्य और पिन किए संस्करण |
 
@@ -151,59 +151,59 @@ Windows PowerShell:
 
 | पैकेज | संस्करण |
 |---|---|
-| `dsh-aqua-input-check` | `0.2.31` |
-| `dsh-archive-check` | `0.2.9` |
-| `dsh-bid-ca-precheck` | `0.2.31` |
-| `dsh-bid-qual-check` | `0.2.30` |
-| `dsh-contract-stance` | `0.2.9` |
-| `dsh-customs-doc-check` | `0.2.8` |
-| `dsh-demurrage-ledger` | `0.2.9` |
-| `dsh-drill-script-check` | `0.2.8` |
-| `dsh-eia-guide-check` | `0.2.9` |
-| `dsh-emergency-plan` | `0.2.8` |
-| `dsh-essay-rubric-check` | `0.2.8` |
-| `dsh-evidence-check` | `0.2.31` |
-| `dsh-export-ctl-check` | `0.2.31` |
-| `dsh-fmea-table-check` | `0.2.8` |
-| `dsh-forecast-penalty` | `0.2.8` |
-| `dsh-gongwen-flow-check` | `0.2.9` |
-| `dsh-gongwen-word-check` | `0.2.30` |
-| `dsh-guard-plan-qc` | `0.2.8` |
-| `dsh-hazchem-check` | `0.2.31` |
-| `dsh-hazplan-check` | `0.2.30` |
-| `dsh-hidden-risk-map` | `0.2.8` |
-| `dsh-hs-classify` | `0.2.30` |
-| `dsh-icd-rule-check` | `0.2.30` |
-| `dsh-lawcite-adapter` | `0.2.30` |
-| `dsh-lc-doc-check` | `0.2.9` |
-| `dsh-learning-gap-check` | `0.2.8` |
-| `dsh-medrec-qc` | `0.2.31` |
-| `dsh-nsfc-form-check` | `0.2.30` |
-| `dsh-nurse-record-check` | `0.2.30` |
-| `dsh-origin-rvc-check` | `0.2.9` |
-| `dsh-ota-review-check` | `0.2.30` |
-| `dsh-paper-doc-adapter` | `0.2.8` |
-| `dsh-permit-report-check` | `0.2.30` |
-| `dsh-pipeline-check` | `0.2.8` |
-| `dsh-pleading-draft` | `0.2.30` |
-| `dsh-policy-brief-draft` | `0.2.30` |
-| `dsh-power-loss-split` | `0.2.9` |
-| `dsh-power-ticket-check` | `0.2.9` |
-| `dsh-ppap-check` | `0.2.8` |
-| `dsh-protest-deadline` | `0.2.30` |
-| `dsh-railway-window` | `0.2.8` |
-| `dsh-repair-order-qc` | `0.2.30` |
-| `dsh-review-reply-check` | `0.2.8` |
-| `dsh-rulefile-check` | `0.2.8` |
-| `dsh-safety-brief-check` | `0.2.9` |
-| `dsh-site-log-check` | `0.2.31` |
-| `dsh-soe-decision-check` | `0.2.33` |
-| `dsh-soilwater-check` | `0.2.8` |
-| `dsh-sop-sync-check` | `0.2.8` |
-| `dsh-spc-gbt-adapter` | `0.2.8` |
-| `dsh-tender-extract` | `0.2.31` |
-| `dsh-tender-matrix` | `0.2.32` |
-| `dsh-warranty-calc` | `0.2.30` |
+| `dsh-aqua-input-check` | `0.2.17` |
+| `dsh-archive-check` | `0.2.14` |
+| `dsh-bid-ca-precheck` | `0.2.16` |
+| `dsh-bid-qual-check` | `0.2.15` |
+| `dsh-contract-stance` | `0.2.14` |
+| `dsh-customs-doc-check` | `0.2.13` |
+| `dsh-demurrage-ledger` | `0.2.14` |
+| `dsh-drill-script-check` | `0.2.13` |
+| `dsh-eia-guide-check` | `0.2.14` |
+| `dsh-emergency-plan` | `0.2.13` |
+| `dsh-essay-rubric-check` | `0.2.13` |
+| `dsh-evidence-check` | `0.2.16` |
+| `dsh-export-ctl-check` | `0.2.16` |
+| `dsh-fmea-table-check` | `0.2.13` |
+| `dsh-forecast-penalty` | `0.2.13` |
+| `dsh-gongwen-flow-check` | `0.2.14` |
+| `dsh-gongwen-word-check` | `0.2.15` |
+| `dsh-guard-plan-qc` | `0.2.13` |
+| `dsh-hazchem-check` | `0.2.16` |
+| `dsh-hazplan-check` | `0.2.15` |
+| `dsh-hidden-risk-map` | `0.2.13` |
+| `dsh-hs-classify` | `0.2.15` |
+| `dsh-icd-rule-check` | `0.2.15` |
+| `dsh-lawcite-adapter` | `0.2.15` |
+| `dsh-lc-doc-check` | `0.2.14` |
+| `dsh-learning-gap-check` | `0.2.13` |
+| `dsh-medrec-qc` | `0.2.16` |
+| `dsh-nsfc-form-check` | `0.2.15` |
+| `dsh-nurse-record-check` | `0.2.16` |
+| `dsh-origin-rvc-check` | `0.2.14` |
+| `dsh-ota-review-check` | `0.2.15` |
+| `dsh-paper-doc-adapter` | `0.2.13` |
+| `dsh-permit-report-check` | `0.2.15` |
+| `dsh-pipeline-check` | `0.2.12` |
+| `dsh-pleading-draft` | `0.2.14` |
+| `dsh-policy-brief-draft` | `0.2.14` |
+| `dsh-power-loss-split` | `0.3.2` |
+| `dsh-power-ticket-check` | `0.2.13` |
+| `dsh-ppap-check` | `0.2.13` |
+| `dsh-protest-deadline` | `0.2.14` |
+| `dsh-railway-window` | `0.2.12` |
+| `dsh-repair-order-qc` | `0.2.14` |
+| `dsh-review-reply-check` | `0.2.12` |
+| `dsh-rulefile-check` | `0.2.12` |
+| `dsh-safety-brief-check` | `0.2.13` |
+| `dsh-site-log-check` | `0.3.4` |
+| `dsh-soe-decision-check` | `0.2.18` |
+| `dsh-soilwater-check` | `0.2.12` |
+| `dsh-sop-sync-check` | `0.2.12` |
+| `dsh-spc-gbt-adapter` | `0.2.12` |
+| `dsh-tender-extract` | `0.2.15` |
+| `dsh-tender-matrix` | `0.2.18` |
+| `dsh-warranty-calc` | `0.2.14` |
 
 </details>
 
@@ -219,7 +219,7 @@ Windows PowerShell:
 <details>
 <summary>npm मुझे नवीनतम संस्करण क्यों नहीं देता?</summary>
 
-इस रेपो के रिकॉर्ड के अनुसार, npm नई संस्करणों को 2FA स्वीकृति के लिए रोकता है। वह स्वीकृति आने तक git चैनल इस्तेमाल करें: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`। अभी npm पर संस्करण `0.2.3` है; `npm view dsh-check-pack version` से जाँचें।
+इस रेपो के रिकॉर्ड के अनुसार, npm नई संस्करणों को 2FA स्वीकृति के लिए रोकता है। वह स्वीकृति आने तक git चैनल इस्तेमाल करें: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`। अभी npm पर संस्करण `0.2.12` है; `npm view dsh-check-pack version` से जाँचें।
 
 </details>
 
@@ -271,11 +271,11 @@ upstream से अपने आप कोई बदलाव नहीं आ�
 
 | आयाम | स्थिति |
 |---|---|
-| Harness | DSH `>=0.2.3-0 <0.3.0` (`engines.dsh`); bundle manifest संस्करण `1` |
+| Harness | DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` (`engines.dsh`); bundle manifest संस्करण `1` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | जहाँ DSH चलता है (कोई नेटिव कोड नहीं, कोई नेटवर्क अनुरोध नहीं) |
 | पैकेज नाम | npm पर `dsh-check-pack`; पुराना `@perrylink/dsh-checkers` अप्रचलित है |
-| npm संस्करण | `0.2.3` |
+| npm संस्करण | `0.2.12` |
 
 ## इकोसिस्टम और गुणवत्ता
 

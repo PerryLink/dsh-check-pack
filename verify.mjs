@@ -22,4 +22,15 @@ for (const row of rows) {
   if (deps.get(row.name) !== row.version) throw new Error(`version mismatch for ${row.name}: ${deps.get(row.name)} != ${row.version}`)
   if (!rowsText.includes(`id: ${row.id}`) || !rowsText.includes(`name: ${row.name}`)) throw new Error(`patch row missing for ${row.name}`)
 }
+for (const file of ['install-pack.sh', 'install-pack.ps1', 'packs/packs.json', 'verify.mjs', 'scripts/check-domain-packs.mjs']) {
+  if (!pkg.files.includes(file)) throw new Error(`package.json files[] is missing ${file}`)
+}
+for (const readme of ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']) {
+  const text = readFileSync(readme, 'utf8')
+  for (const row of rows) {
+    if (!text.includes(`| \`${row.name}\` | \`${row.version}\` |`)) {
+      throw new Error(`${readme}: suite manifest row for ${row.name} is missing or not ${row.version}`)
+    }
+  }
+}
 console.log(`suite OK: ${rowCount} rows, ${deps.size} dependencies`)

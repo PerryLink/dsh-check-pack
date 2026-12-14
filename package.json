@@ -18,11 +18,16 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
   },
   "files": [
     "cordis.patch.yml",
     "checkers.json",
+    "install-pack.sh",
+    "install-pack.ps1",
+    "packs/packs.json",
+    "verify.mjs",
+    "scripts/check-domain-packs.mjs",
     "README.md",
     "README-en.md",
     "README-es.md",

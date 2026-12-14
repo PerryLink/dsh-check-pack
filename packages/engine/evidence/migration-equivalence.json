@@ -1,0 +1,165 @@
+{
+  "engine": {
+    "name": "dsh-check-engine",
+    "version": "0.1.0"
+  },
+  "familyPacks": {
+    "total": 53,
+    "identical": 53,
+    "rules": 410
+  },
+  "checkers": [
+    {
+      "checker": "dsh-medrec-qc",
+      "commit": "575a875",
+      "snapshot": "/tmp/check-engine-migration/dsh-medrec-qc-575a875",
+      "outputs": {
+        "count": 31,
+        "identical": true,
+        "sha256": "9a385a84bbed8b18d033fdb3dffb41f2151bf502ec9c0df72a60d6783763f66b",
+        "quickstartMatchesExpected": true,
+        "validationIdentical": true
+      },
+      "patch": {
+        "path": "/tmp/check-engine-migration/dsh-medrec-qc-575a875/migration.patch",
+        "stat": "package.json          |    4 \n src/shared/memo.ts    |   35 ----\n src/shared/render.ts  |  100 ----------\n src/shared/report.ts  |  151 ----------------\n src/shared/rules.ts   |  111 -----------\n src/shared/ruleset.ts |  182 -------------------\n src/shared/wording.ts |   76 --------\n src/shared/yaml.ts    |  473 -------------------------------------------------\n 8 files changed, 17 insertions(+), 1115 deletions(-)"
+      },
+      "gates": {
+        "baselineTests": {
+          "status": 0,
+          "tests": "33 passed (33)",
+          "files": "2 passed (2)",
+          "tail": [
+            "   Start at  22:17:56",
+            "   Duration  2.72s (transform 265ms, setup 0ms, collect 1.25s, tests 105ms, environment 0ms, prepare 1.87s)"
+          ]
+        },
+        "migratedTests": {
+          "status": 0,
+          "tests": "33 passed (33)",
+          "files": "2 passed (2)",
+          "tail": [
+            "   Start at  22:18:05",
+            "   Duration  2.79s (transform 380ms, setup 0ms, collect 1.47s, tests 96ms, environment 0ms, prepare 1.86s)"
+          ]
+        },
+        "migratedTypecheck": {
+          "status": 0
+        },
+        "migratedSelfContained": {
+          "status": 0,
+          "line": "self-contained: all dependency specs resolve from the registry"
+        },
+        "migratedCitations": {
+          "status": 0,
+          "line": "citations ok: every quotation is accounted for"
+        },
+        "lockfile": "not run: the scratch copy has no lockfile regeneration; run pnpm install --lockfile-only after changing dependencies"
+      },
+      "logs": {
+        "baselineTests": [
+          "RUN  v3.2.7 /tmp/check-engine-migration/dsh-medrec-qc-575a875/base",
+          "",
+          "·································",
+          "",
+          " Test Files  2 passed (2)",
+          "      Tests  33 passed (33)",
+          "   Start at  22:17:56",
+          "   Duration  2.72s (transform 265ms, setup 0ms, collect 1.25s, tests 105ms, environment 0ms, prepare 1.87s)"
+        ],
+        "migratedTests": [
+          "RUN  v3.2.7 /tmp/check-engine-migration/dsh-medrec-qc-575a875/migrated",
+          "",
+          "·································",
+          "",
+          " Test Files  2 passed (2)",
+          "      Tests  33 passed (33)",
+          "   Start at  22:18:05",
+          "   Duration  2.79s (transform 380ms, setup 0ms, collect 1.47s, tests 96ms, environment 0ms, prepare 1.86s)"
+        ],
+        "typecheck": [
+          ""
+        ],
+        "selfContained": [
+          "self-contained: all dependency specs resolve from the registry"
+        ]
+      }
+    },
+    {
+      "checker": "dsh-aqua-input-check",
+      "commit": "643677e",
+      "snapshot": "/tmp/check-engine-migration/dsh-aqua-input-check-643677e",
+      "outputs": {
+        "count": 15,
+        "identical": true,
+        "sha256": "868b938e268523abe9a55e96443842924b4e0d8cc237dc39b9d6ba55fa3f1fa8",
+        "quickstartMatchesExpected": true,
+        "validationIdentical": true
+      },
+      "patch": {
+        "path": "/tmp/check-engine-migration/dsh-aqua-input-check-643677e/migration.patch",
+        "stat": "package.json          |    4 \n src/shared/memo.ts    |   35 ----\n src/shared/render.ts  |  100 ----------\n src/shared/report.ts  |  151 ----------------\n src/shared/rules.ts   |  111 -----------\n src/shared/ruleset.ts |  182 -------------------\n src/shared/wording.ts |   76 --------\n src/shared/yaml.ts    |  473 -------------------------------------------------\n 8 files changed, 17 insertions(+), 1115 deletions(-)"
+      },
+      "gates": {
+        "baselineTests": {
+          "status": 0,
+          "tests": "33 passed (33)",
+          "files": "2 passed (2)",
+          "tail": [
+            "   Start at  22:18:29",
+            "   Duration  2.57s (transform 222ms, setup 0ms, collect 1.22s, tests 70ms, environment 0ms, prepare 1.72s)"
+          ]
+        },
+        "migratedTests": {
+          "status": 0,
+          "tests": "33 passed (33)",
+          "files": "2 passed (2)",
+          "tail": [
+            "   Start at  22:18:36",
+            "   Duration  3.07s (transform 320ms, setup 0ms, collect 1.59s, tests 76ms, environment 0ms, prepare 2.05s)"
+          ]
+        },
+        "migratedTypecheck": {
+          "status": 0
+        },
+        "migratedSelfContained": {
+          "status": 0,
+          "line": "self-contained: all dependency specs resolve from the registry"
+        },
+        "migratedCitations": {
+          "status": 0,
+          "line": "citations ok: every quotation is accounted for"
+        },
+        "lockfile": "not run: the scratch copy has no lockfile regeneration; run pnpm install --lockfile-only after changing dependencies"
+      },
+      "logs": {
+        "baselineTests": [
+          "RUN  v3.2.7 /tmp/check-engine-migration/dsh-aqua-input-check-643677e/base",
+          "",
+          "·································",
+          "",
+          " Test Files  2 passed (2)",
+          "      Tests  33 passed (33)",
+          "   Start at  22:18:29",
+          "   Duration  2.57s (transform 222ms, setup 0ms, collect 1.22s, tests 70ms, environment 0ms, prepare 1.72s)"
+        ],
+        "migratedTests": [
+          "RUN  v3.2.7 /tmp/check-engine-migration/dsh-aqua-input-check-643677e/migrated",
+          "",
+          "·································",
+          "",
+          " Test Files  2 passed (2)",
+          "      Tests  33 passed (33)",
+          "   Start at  22:18:36",
+          "   Duration  3.07s (transform 320ms, setup 0ms, collect 1.59s, tests 76ms, environment 0ms, prepare 2.05s)"
+        ],
+        "typecheck": [
+          ""
+        ],
+        "selfContained": [
+          "self-contained: all dependency specs resolve from the registry"
+        ]
+      }
+    }
+  ]
+}

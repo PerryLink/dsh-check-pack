@@ -48,7 +48,7 @@
 <text x="56" y="486" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">+ 45 more · checkers.json</text>
 <rect x="356" y="162" width="360" height="366" rx="20" fill="#ffffff" stroke="#e6e2ef" stroke-width="1.5" filter="url(#soft)"/>
 <text x="376" y="188" fill="#141419" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="15" font-weight="700">dsh-check-pack</text>
-<text x="696" y="188" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.2.13</text>
+<text x="696" y="188" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11" text-anchor="end">0.2.14</text>
 <text x="376" y="207" fill="#8f94a4" font-family="Consolas,'Microsoft YaHei',ui-monospace,monospace" font-size="11">dsh.bundle.patch → ./cordis.patch.yml</text>
 <line x1="376" y1="216" x2="696" y2="216" stroke="#e7e4f0" stroke-width="1"/>
 <rect x="372" y="224" width="328" height="58" rx="12" fill="#f5f2fb"/>

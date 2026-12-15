@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-15
+
+### Fixed
+
+- Docs/assets: refreshed README hero and flow-v5 assets for 0.2.14 and updated the five-language README npm-version references.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
+
 ## [0.2.13] - 2026-12-15
 
 ### Fixed

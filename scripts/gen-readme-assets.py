@@ -202,7 +202,7 @@ def pill(img: Image.Image, x: int, top: int, label: str, s: dict,
 # suite data: the manifests are the source of truth, so read them back and fail
 # loudly if the picture would describe a suite that is not on disk
 # ---------------------------------------------------------------------------
-def load_suite() -> dict[str, str]:
+def load_suite() -> tuple[dict[str, str], str]:
     with open(os.path.join(ROOT, "checkers.json"), encoding="utf-8") as fh:
         rows = json.load(fh)
     with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as fh:
@@ -224,7 +224,7 @@ def load_suite() -> dict[str, str]:
     for name in HERO_MEMBERS + FLOW_LEFT + FLOW_ROWS:
         if name not in versions:
             raise SystemExit(f"FATAL: {name} is not in the suite")
-    return versions
+    return versions, pkg["version"]
 
 
 HERO = {
@@ -261,7 +261,7 @@ HERO = {
 }
 
 
-def hero(lang: str, skin: str, versions: dict[str, str]) -> None:
+def hero(lang: str, skin: str, versions: dict[str, str], suite_version: str) -> None:
     s = SKIN[skin]
     h = HERO[lang]
     W, H = 1440, 576
@@ -344,7 +344,7 @@ def hero(lang: str, skin: str, versions: dict[str, str]) -> None:
            fill=hx(s["accent"]), anchor="ls")
     d.text((692, 336), NAME, font=font(34, "mono_bold"), fill=hx(s["text"]),
            anchor="ls")
-    d.text((1200, 336), "0.2.3", font=font(14, "mono"), fill=hx(s["faint"]),
+    d.text((1200, 336), suite_version, font=font(14, "mono"), fill=hx(s["faint"]),
            anchor="rs")
     d.line([692, 352, 1200, 352], fill=hx(s["grid"]), width=2)
 
@@ -409,7 +409,7 @@ FONT_CSS_SANS = ("'Microsoft YaHei','Segoe UI','PingFang SC',"
 FONT_CSS_MONO = "Consolas,'Microsoft YaHei',ui-monospace,monospace"
 
 
-def flow_svg(skin: str, versions: dict[str, str]) -> str:
+def flow_svg(skin: str, versions: dict[str, str], suite_version: str) -> str:
     s = SKIN[skin]
     W, H = 1100, 660
     total = len(versions)
@@ -531,7 +531,7 @@ def flow_svg(skin: str, versions: dict[str, str]) -> str:
     # ---- waist: three manifests + verify gate ------------------------------
     rect(356, 162, 716, 528, s["card"], rx=20, stroke=s["edge"], shadow=True)
     text(376, 188, NAME, 15, s["text"], "mono", "700")
-    text(696, 188, "0.2.3", 11, s["faint"], "mono", anchor="end")
+    text(696, 188, suite_version, 11, s["faint"], "mono", anchor="end")
     text(376, 207, "dsh.bundle.patch → ./cordis.patch.yml", 11, s["faint"],
          "mono")
     line(376, 216, 696, 216, s["grid"], 1)
@@ -609,14 +609,14 @@ def flow_svg(skin: str, versions: dict[str, str]) -> str:
 
 
 def main() -> None:
-    versions = load_suite()
+    versions, suite_version = load_suite()
     for skin in ("light", "dark"):
         for lang in ("zh", "en"):
-            hero(lang, skin, versions)
+            hero(lang, skin, versions, suite_version)
     for skin in ("light", "dark"):
         path = os.path.join(OUT, f"{NAME}-flow-v5-{skin}.svg")
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(flow_svg(skin, versions))
+            fh.write(flow_svg(skin, versions, suite_version))
         print(f"wrote {os.path.relpath(path, ROOT)}  1100x660")
 
 

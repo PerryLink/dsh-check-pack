@@ -33,6 +33,10 @@ import { ENGINE_DIR, PLUGINS_ROOT, verifyFamilyPacks } from './verify-family-pac
 
 const CORE_FILES = ['ruleset.ts', 'report.ts', 'rules.ts', 'render.ts', 'wording.ts', 'yaml.ts', 'memo.ts']
 const SHIM = "// Re-exported from dsh-check-engine; see dsh-check-pack/packages/engine.\nexport * from 'dsh-check-engine'\n"
+// The extracted Report made optional fields explicit, but the 53 legacy checkers
+// type their runCheck() result with the old Report shape (`warnings` required).
+// Keep that legacy type in the migrated copy while preserving engine output.
+const REPORT_SHIM = "// Re-exported from dsh-check-engine; legacy Report type keeps `warnings` required.\nexport * from 'dsh-check-engine'\nimport { makeReport as engineMakeReport } from 'dsh-check-engine'\nimport type { MakeReportInput, Report as EngineReport } from 'dsh-check-engine'\nexport type Report = EngineReport & { warnings: string[] }\nexport function makeReport(input: MakeReportInput): Report {\n  return engineMakeReport(input) as Report\n}\n"
 const DEFAULT_CHECKERS = ['dsh-medrec-qc', 'dsh-aqua-input-check']
 
 const flags = new Set(process.argv.slice(2).filter((arg) => arg.startsWith('--')))
@@ -72,7 +76,7 @@ async function linkNodeModules(repoDir, copyDir, extra = {}) {
 
 async function applyMigration(copyDir) {
   for (const file of CORE_FILES) {
-    await writeFile(join(copyDir, 'src', 'shared', file), SHIM, 'utf8')
+    await writeFile(join(copyDir, 'src', 'shared', file), file === 'report.ts' ? REPORT_SHIM : SHIM, 'utf8')
   }
   const packagePath = join(copyDir, 'package.json')
   const pkg = JSON.parse(await readFile(packagePath, 'utf8'))

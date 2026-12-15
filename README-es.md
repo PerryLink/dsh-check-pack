@@ -219,7 +219,7 @@ No. Los 53 paquetes son dependencias de `dsh-check-pack`, se resuelven al instal
 <details>
 <summary>¿Por qué npm no me da la última versión?</summary>
 
-Según el registro de este repositorio, npm deja las versiones nuevas en aprobación 2FA. Hasta que esa aprobación llegue, usa el canal git: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. La versión que está ahora en npm es `0.2.12`; compruébalo con `npm view dsh-check-pack version`.
+Según el registro de este repositorio, npm deja las versiones nuevas en aprobación 2FA. Hasta que esa aprobación llegue, usa el canal git: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. La versión que está ahora en npm es `0.2.13`; compruébalo con `npm view dsh-check-pack version`.
 
 </details>
 
@@ -275,7 +275,7 @@ No hay desviación automática desde el upstream. Un `dsh-check-pack` publicado 
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Donde corra DSH (sin código nativo, sin peticiones de red) |
 | Nombre del paquete | `dsh-check-pack` en npm; el anterior `@perrylink/dsh-checkers` está obsoleto |
-| Versión npm | `0.2.12` |
+| Versión npm | `0.2.13` |
 
 ## Ecosistema y calidad
 

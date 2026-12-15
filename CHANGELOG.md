@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups: README metadata/FAQ/files and verify gate fixes; compatibility docs aligned with the DSH 0.3.x line.
+
 ## [0.2.12] - 2026-12-13
 
 ### Changed

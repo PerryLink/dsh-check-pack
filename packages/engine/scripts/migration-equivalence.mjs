@@ -75,8 +75,11 @@ async function linkNodeModules(repoDir, copyDir, extra = {}) {
 }
 
 async function applyMigration(copyDir) {
+  const reportPath = join(copyDir, 'src', 'shared', 'report.ts')
+  const legacyReport = existsSync(reportPath) ? await readFile(reportPath, 'utf8') : ''
+  const reportShim = /\bwarnings\s*:\s*(?:readonly\s+)?string\[\]/.test(legacyReport) ? REPORT_SHIM : SHIM
   for (const file of CORE_FILES) {
-    await writeFile(join(copyDir, 'src', 'shared', file), file === 'report.ts' ? REPORT_SHIM : SHIM, 'utf8')
+    await writeFile(join(copyDir, 'src', 'shared', file), file === 'report.ts' ? reportShim : SHIM, 'utf8')
   }
   const packagePath = join(copyDir, 'package.json')
   const pkg = JSON.parse(await readFile(packagePath, 'utf8'))

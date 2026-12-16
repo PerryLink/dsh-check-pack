@@ -25,7 +25,10 @@
     "test": "npm run build && node --test",
     "test:migration": "npm run build && node scripts/migration-equivalence.mjs",
     "check": "npm run typecheck && npm test",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "vendor:checkers": "node scripts/vendor-into-checkers.mjs",
+    "vendor:checkers:apply": "node scripts/vendor-into-checkers.mjs --apply --build --check",
+    "vendor:checkers:verify": "node scripts/vendor-into-checkers.mjs --verify"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0"

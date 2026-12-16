@@ -45,6 +45,33 @@ Behaviour kept from the checkers' `ruleset.ts` / `report.ts` / `rules.ts` /
 - `RULESET_JSON_SCHEMA` (2020-12) mirrors the runtime rule-pack shape and the
   severity ceiling for editors and CI.
 
+## Vendored mode (no npm publication)
+
+When `dsh-check-engine` is not available from the registry, the checkers can
+carry a built copy of the engine. The engine remains the source of truth in
+this package; each checker receives `src/shared/engine/*.js` and
+`src/shared/engine/*.d.ts`, and its seven shared core modules become thin
+re-exports from `./engine/index.js`. No `package.json` dependency or lockfile
+change is required, so `verify:self-contained` and `check:lockfile` continue to
+pass.
+
+```sh
+# report which checkers are stale (read-only)
+node scripts/vendor-into-checkers.mjs --verify
+
+# sync all 53 checkers, build and run each repository's gate
+node scripts/vendor-into-checkers.mjs --apply --build --check
+
+# one checker
+node scripts/vendor-into-checkers.mjs --apply --build --check --only dsh-archive-check
+```
+
+The script is the durable migration path: rerun `--apply` after an engine
+change, and rerun `--verify` in CI to detect drift. When the engine is
+eventually published, the same seven shims can switch to
+`export * from 'dsh-check-engine'` plus a semver dependency; nothing else in the
+checkers changes.
+
 ## Migrating one checker
 
 Only the seven compliance-core modules change; `src/` and `tests/` keep their
@@ -66,6 +93,18 @@ Why shims instead of rewriting imports: the diff is 8 files, `+17 / -1115` lines
 per checker, every existing import path and test stays valid, and
 `verify-self-contained` accepts a registry semver dependency. A later cleanup
 can import `dsh-check-engine` directly and drop the shims.
+
+## Vendored migration evidence (2026-12-16)
+
+All 53 checkers were migrated to the vendored engine path and each passed its
+own `pnpm run build` and `pnpm run check` (typecheck, tests, citations, READMEs,
+self-contained, lockfile). The recorded list and checker commits are in
+[`evidence/vendored-migration.json`](evidence/vendored-migration.json).
+
+This path requires no package.json dependency and no npm publication: the
+checker keeps its seven shims, its lockfile and its self-contained gate. The
+engine remains the single source; rerun `node scripts/vendor-into-checkers.mjs
+--apply --build --check` after an engine change.
 
 ## Verification evidence
 

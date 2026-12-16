@@ -137,9 +137,13 @@ async function runChecker(name) {
     .every((entry) => {
       if (entry.expected === undefined) return true
       // The harness reports the package name; expected/result.json carries the tool name.
-      const { tool: _actualTool, ...actual } = entry.quickstartSummary
-      const { tool: _expectedTool, ...expected } = entry.expected
-      return JSON.stringify(stable(actual)) === JSON.stringify(stable(expected))
+      // Compare only the keys the checker's expected result declares, so a
+      // checker with extra report sections is not failed for extra summary data.
+      const actual = entry.quickstartSummary
+      const expected = entry.expected
+      const keys = Object.keys(expected).filter((key) => key !== 'tool')
+      const comparable = Object.fromEntries(keys.map((key) => [key, actual[key]]))
+      return JSON.stringify(stable(comparable)) === JSON.stringify(stable(Object.fromEntries(keys.map((key) => [key, expected[key]]))))
     })
   const validationIdentical = JSON.stringify(JSON.parse(baseBytes.toString('utf8')).validation) === JSON.stringify(parsed.validation)
 

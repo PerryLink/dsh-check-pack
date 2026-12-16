@@ -53,13 +53,29 @@ function withConfiguration(ruleset, configure) {
   }
 }
 
+const oneArgParse = parseMaterial.length <= 1
+
+function parseInput(materialText, target) {
+  if (!oneArgParse) return { input: parseMaterial(materialText, target) }
+  // Some bespoke checkers take a structured MaterialSource (text + metadata)
+  // and read the roster from the same fixture JSON; the default harness still
+  // passes a raw string to the two-argument checkers.
+  const fixture = JSON.parse(materialText)
+  return {
+    input: parseMaterial({ target, text: fixture.text, metadata: fixture.metadata }),
+    roster: fixture.roster,
+  }
+}
+
 function runOne(materialText, target, configure) {
   const options = { plugin: pluginName, checkedAt: CHECKED_AT, disabledRules: [], onlyRules: [] }
+  const parsed = parseInput(materialText, target)
+  if (parsed.roster !== undefined) options.roster = parsed.roster
   let report
   if (bespoke) {
-    report = runCheck(parseMaterial(materialText, target), withConfiguration(baseRuleset, configure), options)
+    report = runCheck(parsed.input, withConfiguration(baseRuleset, configure), options)
   } else {
-    report = runCheck(parseMaterial(materialText, target), baseRuleset, {
+    report = runCheck(parsed.input, baseRuleset, {
       ...options,
       ...(configure === undefined ? {} : { overrides: configure }),
     })
@@ -106,6 +122,8 @@ if (existsSync(quickstartInput)) {
         issueCount: result.report.issues.length,
         summary: result.report.summary,
         skippedCount: result.report.skipped.length,
+        ...(Array.isArray(result.report.clean) ? { cleanCount: result.report.clean.length } : {}),
+        ...(Array.isArray(result.report.warnings) ? { warningsCount: result.report.warnings.length } : {}),
       },
       expected: existsSync(expectedPath) ? JSON.parse(await readFile(expectedPath, 'utf8')) : undefined,
     }

@@ -1,0 +1,331 @@
+{
+  "engine": {
+    "name": "dsh-check-engine",
+    "version": "0.1.0",
+    "mode": "vendored"
+  },
+  "date": "2026-12-16",
+  "total": 53,
+  "failures": 0,
+  "note": "All 53 checkers received src/shared/engine/* (built lib) and seven re-export shims; pnpm run build and pnpm run check passed in every checker. No npm publication.",
+  "checkers": [
+    {
+      "name": "dsh-aqua-input-check",
+      "commit": "ee3b5e0",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-archive-check",
+      "commit": "465f81c",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-bid-ca-precheck",
+      "commit": "b40cefe",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-bid-qual-check",
+      "commit": "29f9ff3",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-contract-stance",
+      "commit": "dd22e78",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-customs-doc-check",
+      "commit": "27292e7",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-demurrage-ledger",
+      "commit": "dbf1036",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-drill-script-check",
+      "commit": "eb7b820",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-eia-guide-check",
+      "commit": "cf84333",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-emergency-plan",
+      "commit": "faa96be",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-essay-rubric-check",
+      "commit": "c1c9724",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-evidence-check",
+      "commit": "a64d5b7",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-export-ctl-check",
+      "commit": "148e1ab",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-fmea-table-check",
+      "commit": "ac0a0d2",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-forecast-penalty",
+      "commit": "eec5c93",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-gongwen-flow-check",
+      "commit": "47cf0a5",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-gongwen-word-check",
+      "commit": "88694e3",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-guard-plan-qc",
+      "commit": "32159b5",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-hazchem-check",
+      "commit": "24479a9",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-hazplan-check",
+      "commit": "980a985",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-hidden-risk-map",
+      "commit": "17492a1",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-hs-classify",
+      "commit": "45e88a6",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-icd-rule-check",
+      "commit": "57cd20b",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-lawcite-adapter",
+      "commit": "4a5b4af",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-lc-doc-check",
+      "commit": "b8442df",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-learning-gap-check",
+      "commit": "9436a30",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-medrec-qc",
+      "commit": "c110255",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-nsfc-form-check",
+      "commit": "6a0bef1",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-nurse-record-check",
+      "commit": "2e897a9",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-origin-rvc-check",
+      "commit": "3170e50",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-ota-review-check",
+      "commit": "b8e33ae",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-paper-doc-adapter",
+      "commit": "4427e9e",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-permit-report-check",
+      "commit": "f5c2a52",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-pipeline-check",
+      "commit": "57a042c",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-pleading-draft",
+      "commit": "c45cba2",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-policy-brief-draft",
+      "commit": "6dc3db8",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-power-loss-split",
+      "commit": "a6afcc3",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-power-ticket-check",
+      "commit": "bfe1d7a",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-ppap-check",
+      "commit": "18e9f2b",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-protest-deadline",
+      "commit": "d15a313",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-railway-window",
+      "commit": "ab0b1e9",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-repair-order-qc",
+      "commit": "07032b8",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-review-reply-check",
+      "commit": "f83874f",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-rulefile-check",
+      "commit": "da03c42",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-safety-brief-check",
+      "commit": "68a38a5",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-site-log-check",
+      "commit": "56f1b8e",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-soe-decision-check",
+      "commit": "a1483ff",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-soilwater-check",
+      "commit": "8fa32df",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-sop-sync-check",
+      "commit": "e36289d",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-spc-gbt-adapter",
+      "commit": "c7d5a94",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-tender-extract",
+      "commit": "04610a6",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-tender-matrix",
+      "commit": "43cc9d7",
+      "build": "ok",
+      "check": "ok"
+    },
+    {
+      "name": "dsh-warranty-calc",
+      "commit": "2b0e4b3",
+      "build": "ok",
+      "check": "ok"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ The suite entry point for China-domain document checks (trade, customs, bids, HS
 
 Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
-[Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [3–5 minute demo](https://github.com/PerryLink/dsh-check-pack/blob/main/docs/DEMO.md) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -219,7 +219,7 @@ No. All 53 packages are dependencies of `dsh-check-pack`, resolved at install ti
 <details>
 <summary>Why can't npm give me the latest version?</summary>
 
-Per this repository's record, npm stages new versions for 2FA approval. Until that approval lands, use the git channel: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. The version currently on npm is `0.2.14`; check with `npm view dsh-check-pack version`.
+Per this repository's record, npm stages new versions for 2FA approval. Until that approval lands, use the git channel: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. The version currently on npm is `0.2.15`; check with `npm view dsh-check-pack version`.
 
 </details>
 
@@ -255,6 +255,7 @@ No automatic drift from upstream. A published `dsh-check-pack` pins the 53 versi
 
 - **The suite version is a release snapshot.** The 53 dependencies are pinned at release time; upstream fixes do not flow into a published package — rebuild and publish this package to follow.
 - **npm releases go through 2FA staging.** Per this repository's record, a new version may sit in npm's 2FA approval; only the git channel gives you the latest main.
+- **DSH has a release-age window.** DSH's pnpm supply-chain policy (`minimumReleaseAge`) does not auto-install a version published too recently, so `dsh plugin add dsh-check-pack` may resolve to the previous release. Pin the version exactly (`dsh plugin --profile <name> add dsh-check-pack@<version>`) or wait out the window.
 - **No configuration of its own.** You cannot toggle a checker or change a severity from here; configure it in that checker's README, or install only the checkers you need.
 - **Rebuilding needs the workspace.** `build.mjs` reads `../../checkers`; a standalone GitHub clone lacks that directory, so `verify.mjs` checks the committed manifests by default and auto-rebuild only happens in the workspace (`CHECK_BUILD=1` and the directory present).
 - **The upstream health check is asynchronous.** `checkers-nightly.yml` runs once a night and reports the upstream repositories' state that day; it does not change what a released package contains.
@@ -275,7 +276,7 @@ No automatic drift from upstream. A published `dsh-check-pack` pins the 53 versi
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | Anywhere DSH runs (no native code, no network requests) |
 | Package name | `dsh-check-pack` on npm; the former `@perrylink/dsh-checkers` is deprecated |
-| npm version | `0.2.14` |
+| npm version | `0.2.15` |
 
 ## Ecosystem & quality
 
@@ -290,6 +291,7 @@ No automatic drift from upstream. A published `dsh-check-pack` pins the 53 versi
 
 ```sh
 node verify.mjs              # 53 rows / 53 dependencies / version agreement; same as CI
+node scripts/check-domain-packs.mjs   # ten domain packs: members exist, no duplicates, 3–8 each, installers/README agree
 node build.mjs               # rebuild the three manifest files (workspace only: ../../checkers present)
 npm pack --dry-run           # inspect the published contents (CI runs this too)
 python scripts/gen-readme-assets.py   # regenerate the images (Python + Pillow)
@@ -304,6 +306,9 @@ Layout:
 | `package.json` | npm metadata + 53 exact dependencies + bundle manifest |
 | `cordis.patch.yml` | the 53 rows inserted at install time (generated) |
 | `checkers.json` | the 53 checkers' `id` / `name` / `version` list (generated) |
+| `packs/packs.json` | member table of the ten domain packs: legal / finance / tender / research / gongwen / hse / construction / quality / medical / governance |
+| `install-pack.sh` / `install-pack.ps1` | per-domain installer: `--pack` installs one domain, `--list` lists them, default installs all |
+| `scripts/check-domain-packs.mjs` | consistency gate for the per-domain member table |
 | `build.mjs` | rebuilds the three files above from `../../checkers` |
 | `verify.mjs` | consistency gate: 53 / 53 / 53 + version agreement |
 | `.github/workflows/ci.yml` | verify + pack dry-run on Node 22 |

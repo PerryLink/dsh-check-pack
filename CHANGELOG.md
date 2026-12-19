@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Docs: corrected the npm version shown in the five-language READMEs to `0.2.15`, updated the domain-pack count/placement from five to ten, synced the development/layout sections across languages, documented DSH's `minimumReleaseAge` install window, and added `docs/DEMO.md` (a reproducible 3–5 minute walkthrough with a real checker sample). No package/runtime change.
+
 ## [0.2.15] - 2026-12-18
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.4 and refresh the README verification stamps; devDependencies/toolchain pins are aligned to 0.3.0-rc.4 (engines.dsh/peers only append >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).

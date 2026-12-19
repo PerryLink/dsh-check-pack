@@ -13,7 +13,7 @@ O ponto de entrada da suíte para verificações documentais do domínio chinês
 
 Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
-[Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [Demo de 3–5 minutos](https://github.com/PerryLink/dsh-check-pack/blob/main/docs/DEMO.md) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -219,7 +219,7 @@ Não. Os 53 pacotes são dependências do `dsh-check-pack`, resolvidos na instal
 <details>
 <summary>Por que o npm não me dá a versão mais recente?</summary>
 
-Segundo o registro deste repositório, o npm deixa as versões novas em aprovação 2FA. Até essa aprovação sair, use o canal git: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. A versão que está no npm agora é `0.2.14`; confira com `npm view dsh-check-pack version`.
+Segundo o registro deste repositório, o npm deixa as versões novas em aprovação 2FA. Até essa aprovação sair, use o canal git: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. A versão que está no npm agora é `0.2.15`; confira com `npm view dsh-check-pack version`.
 
 </details>
 
@@ -255,6 +255,7 @@ Não há divergência automática do upstream. Um `dsh-check-pack` publicado fix
 
 - **A versão da suíte é um instantâneo do lançamento.** As 53 dependências são fixadas no lançamento; correções upstream não entram em um pacote já publicado: é preciso regenerar e publicar este pacote para acompanhar.
 - **Os lançamentos no npm passam por aprovação 2FA.** Segundo o registro deste repositório, uma versão nova pode ficar na aprovação 2FA do npm; só o canal git entrega o main mais recente.
+- **O DSH tem uma janela de idade de publicação.** A política de cadeia de suprimentos do pnpm no DSH (`minimumReleaseAge`) não instala automaticamente uma versão publicada há pouco tempo, então `dsh plugin add dsh-check-pack` pode resolver para a versão anterior. Fixe a versão exata (`dsh plugin --profile <name> add dsh-check-pack@<version>`) ou espere a janela passar.
 - **Não tem configuração própria.** Você não pode ligar ou desligar um verificador nem mudar uma severidade daqui; configure no README daquele verificador, ou instale apenas os que precisar.
 - **Regenerar exige o workspace.** `build.mjs` lê `../../checkers`; um clone independente do GitHub não tem esse diretório, então `verify.mjs` confere os manifestos commitados por padrão e a regeneração automática só acontece no workspace (`CHECK_BUILD=1` e o diretório presente).
 - **A verificação do upstream é assíncrona.** `checkers-nightly.yml` roda uma vez por noite e informa o estado dos repositórios upstream naquele dia; não muda o que um pacote publicado contém.
@@ -275,7 +276,7 @@ Não há divergência automática do upstream. Um `dsh-check-pack` publicado fix
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Onde o DSH rodar (sem código nativo, sem requisições de rede) |
 | Nome do pacote | `dsh-check-pack` no npm; o anterior `@perrylink/dsh-checkers` está obsoleto |
-| Versão npm | `0.2.14` |
+| Versão npm | `0.2.15` |
 
 ## Ecossistema e qualidade
 
@@ -290,6 +291,7 @@ Não há divergência automática do upstream. Um `dsh-check-pack` publicado fix
 
 ```sh
 node verify.mjs              # 53 linhas / 53 dependências / versões em acordo; igual ao CI
+node scripts/check-domain-packs.mjs   # dez pacotes de domínio: membros existentes, sem duplicados, 3–8 cada, instaladores/README de acordo
 node build.mjs               # regenera os três manifestos (só no workspace: ../../checkers)
 npm pack --dry-run           # inspeciona o conteúdo publicado (o CI também roda)
 python scripts/gen-readme-assets.py   # regenera as imagens (Python + Pillow)
@@ -304,6 +306,9 @@ Estrutura:
 | `package.json` | metadados npm + 53 dependências exatas + manifesto de bundle |
 | `cordis.patch.yml` | as 53 linhas inseridas na instalação (gerado) |
 | `checkers.json` | lista `id` / `name` / `version` dos 53 verificadores (gerada) |
+| `packs/packs.json` | tabela de membros dos dez pacotes de domínio: legal / finance / tender / research / gongwen / hse / construction / quality / medical / governance |
+| `install-pack.sh` / `install-pack.ps1` | instalador por domínio: `--pack` instala um domínio, `--list` os lista, por padrão instala tudo |
+| `scripts/check-domain-packs.mjs` | porta de consistência da tabela de membros por domínio |
 | `build.mjs` | reconstrói os três arquivos acima a partir de `../../checkers` |
 | `verify.mjs` | porta de consistência: 53 / 53 / 53 + versões em acordo |
 | `.github/workflows/ci.yml` | verify + pack dry-run no Node 22 |

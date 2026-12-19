@@ -13,7 +13,7 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [3–5 分钟 Demo](https://github.com/PerryLink/dsh-check-pack/blob/main/docs/DEMO.md) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -219,7 +219,7 @@ Windows PowerShell：
 <details>
 <summary>npm 上装不到最新版本？</summary>
 
-按本仓记录，npm 会在发布新版本时走 2FA 暂存审批；审批落地前，用 git 通道安装最新 main：`dsh plugin --profile web add github:PerryLink/dsh-check-pack`。当前 npm 上的版本是 `0.2.14`，可用 `npm view dsh-check-pack version` 核对。
+按本仓记录，npm 会在发布新版本时走 2FA 暂存审批；审批落地前，用 git 通道安装最新 main：`dsh plugin --profile web add github:PerryLink/dsh-check-pack`。当前 npm 上的版本是 `0.2.15`，可用 `npm view dsh-check-pack version` 核对。
 
 </details>
 
@@ -255,6 +255,7 @@ Windows PowerShell：
 
 - **套件版本是发布快照。** 53 个依赖在发布时锁定；上游修复不会自动进入已发布的包，需要重新生成并发布本包。
 - **npm 发布有 2FA 暂存。** 按本仓记录，新版本可能先停在 npm 的 2FA 审批；git 通道拿到的才是最新 main。
+- **DSH 有发布观察期。** DSH 的 pnpm 供应链策略（`minimumReleaseAge`）不会自动安装刚发布不久的版本，所以 `dsh plugin add dsh-check-pack` 可能解析到上一版；需要最新版时用精确版本（`dsh plugin --profile <name> add dsh-check-pack@<version>`），或等观察期结束。
 - **本包没有配置项。** 不能在这里统一开关某个核查器或改严重级；请到对应核查器的 README 配置，或只安装你需要的那几个。
 - **重建依赖工作区。** `build.mjs` 读取 `../../checkers`；独立克隆的 GitHub 仓库没有该目录，因此 `verify.mjs` 默认只校验已提交的清单，自动重建只在工作区发生（`CHECK_BUILD=1` 且目录存在时才重建并 diff）。
 - **上游体检是异步的。** `checkers-nightly.yml` 每晚跑一次，报告的是上游仓库当天的状态，不改变已发布本包的内容。
@@ -275,7 +276,7 @@ Windows PowerShell：
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处（本包无原生代码、无网络请求） |
 | 包名 | `dsh-check-pack`（npm）；前身 `@perrylink/dsh-checkers` 已弃用 |
-| npm 版本 | `0.2.14` |
+| npm 版本 | `0.2.15` |
 
 ## 生态与质量
 
@@ -290,7 +291,7 @@ Windows PowerShell：
 
 ```sh
 node verify.mjs              # 53 行 / 53 个依赖 / 版本对齐；CI 同款
-node scripts/check-domain-packs.mjs   # 五个域包：成员存在、无重复、4–8 个、与安装器/README 一致
+node scripts/check-domain-packs.mjs   # 十个域包：成员存在、无重复、3–8 个、与安装器/README 一致
 node build.mjs               # 仅在工作区（../../checkers 存在）重建三个清单文件
 npm pack --dry-run           # 检查发布内容（CI 也会跑）
 python scripts/gen-readme-assets.py   # 重新生成配图（Python + Pillow）
@@ -305,7 +306,7 @@ python scripts/gen-readme-assets.py   # 重新生成配图（Python + Pillow）
 | `package.json` | npm 元数据 + 53 个精确依赖 + bundle manifest |
 | `cordis.patch.yml` | 安装时插入的 53 行（生成物） |
 | `checkers.json` | 53 个核查器的 `id` / `name` / `version` 清单（生成物） |
-| `packs/packs.json` | legal / finance / tender / research / gongwen 五个域包的成员表 |
+| `packs/packs.json` | legal / finance / tender / research / gongwen / hse / construction / quality / medical / governance 十个域包的成员表 |
 | `install-pack.sh` / `install-pack.ps1` | 分域安装器：`--pack` 只装一个域，`--list` 列出，默认全装 |
 | `scripts/check-domain-packs.mjs` | 分域成员表的一致性门禁 |
 | `build.mjs` | 从 `../../checkers` 重建上述三个文件 |

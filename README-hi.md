@@ -13,7 +13,7 @@
 
 अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
-[इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [3–5 मिनट का डेमो](https://github.com/PerryLink/dsh-check-pack/blob/main/docs/DEMO.md) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -219,7 +219,7 @@ Windows PowerShell:
 <details>
 <summary>npm मुझे नवीनतम संस्करण क्यों नहीं देता?</summary>
 
-इस रेपो के रिकॉर्ड के अनुसार, npm नई संस्करणों को 2FA स्वीकृति के लिए रोकता है। वह स्वीकृति आने तक git चैनल इस्तेमाल करें: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`। अभी npm पर संस्करण `0.2.14` है; `npm view dsh-check-pack version` से जाँचें।
+इस रेपो के रिकॉर्ड के अनुसार, npm नई संस्करणों को 2FA स्वीकृति के लिए रोकता है। वह स्वीकृति आने तक git चैनल इस्तेमाल करें: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`। अभी npm पर संस्करण `0.2.15` है; `npm view dsh-check-pack version` से जाँचें।
 
 </details>
 
@@ -255,6 +255,7 @@ upstream से अपने आप कोई बदलाव नहीं आ�
 
 - **सूट संस्करण रिलीज़ का स्नैपशॉट है।** 53 निर्भरताएँ रिलीज़ के समय पिन होती हैं; upstream सुधार पहले से प्रकाशित पैकेज में नहीं आते — उन्हें पाने के लिए पुनर्जनन और इस पैकेज का पुनः प्रकाशन चाहिए।
 - **npm रिलीज़ 2FA स्वीकृति से गुज़रती हैं।** इस रेपो के रिकॉर्ड के अनुसार नई संस्करण npm की 2FA स्वीकृति में रुक सकती है; सबसे नया main केवल git चैनल देता है।
+- **DSH में प्रकाशन-आयु खिड़की है।** DSH की pnpm आपूर्ति-श्रृंखला नीति (`minimumReleaseAge`) बहुत हाल में प्रकाशित संस्करण को अपने आप इंस्टॉल नहीं करती, इसलिए `dsh plugin add dsh-check-pack` पिछला संस्करण चुन सकता है। सटीक संस्करण पिन करें (`dsh plugin --profile <name> add dsh-check-pack@<version>`) या खिड़की बीतने की प्रतीक्षा करें।
 - **इसकी अपनी कोई कॉन्फ़िगरेशन नहीं।** यहाँ से आप किसी जाँचकर्ता को चालू/बंद या उसकी गंभीरता नहीं बदल सकते; उस जाँचकर्ता के README में कॉन्फ़िगर करें, या केवल ज़रूरी जाँचकर्ता इंस्टॉल करें।
 - **पुनर्जनन के लिए वर्कस्पेस चाहिए।** `build.mjs` `../../checkers` पढ़ता है; स्वतंत्र GitHub क्लोन में वह डायरेक्टरी नहीं होती, इसलिए `verify.mjs` डिफ़ॉल्ट रूप से कमिट किए मैनिफ़ेस्ट जाँचता है और स्वचालित पुनर्जनन केवल वर्कस्पेस में होता है (`CHECK_BUILD=1` और डायरेक्टरी मौजूद हो)।
 - **upstream जाँच अतुल्यकालिक है।** `checkers-nightly.yml` रात में एक बार चलता है और उस दिन upstream रेपो की स्थिति बताता है; यह नहीं बदलता कि प्रकाशित पैकेज में क्या है।
@@ -275,7 +276,7 @@ upstream से अपने आप कोई बदलाव नहीं आ�
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | जहाँ DSH चलता है (कोई नेटिव कोड नहीं, कोई नेटवर्क अनुरोध नहीं) |
 | पैकेज नाम | npm पर `dsh-check-pack`; पुराना `@perrylink/dsh-checkers` अप्रचलित है |
-| npm संस्करण | `0.2.14` |
+| npm संस्करण | `0.2.15` |
 
 ## इकोसिस्टम और गुणवत्ता
 
@@ -290,6 +291,7 @@ upstream से अपने आप कोई बदलाव नहीं आ�
 
 ```sh
 node verify.mjs              # 53 पंक्तियाँ / 53 निर्भरताएँ / संस्करण मेल; CI जैसा
+node scripts/check-domain-packs.mjs   # दस डोमेन पैक: सदस्य मौजूद, कोई डुप्लिकेट नहीं, प्रत्येक 3–8, इंस्टॉलर/README मेल
 node build.mjs               # तीनों मैनिफ़ेस्ट फिर बनाता है (केवल वर्कस्पेस: ../../checkers)
 npm pack --dry-run           # प्रकाशित सामग्री जाँचें (CI भी चलाता है)
 python scripts/gen-readme-assets.py   # चित्र फिर बनाएँ (Python + Pillow)
@@ -304,6 +306,9 @@ python scripts/gen-readme-assets.py   # चित्र फिर बनाए�
 | `package.json` | npm मेटाडेटा + 53 सटीक निर्भरताएँ + bundle manifest |
 | `cordis.patch.yml` | इंस्टॉल पर जोड़ी जाने वाली 53 पंक्तियाँ (जनित) |
 | `checkers.json` | 53 जाँचकर्ताओं की `id` / `name` / `version` सूची (जनित) |
+| `packs/packs.json` | दस डोमेन पैक की सदस्य तालिका: legal / finance / tender / research / gongwen / hse / construction / quality / medical / governance |
+| `install-pack.sh` / `install-pack.ps1` | प्रति-डोमेन इंस्टॉलर: `--pack` एक डोमेन इंस्टॉल करता है, `--list` सूची देता है, डिफ़ॉल्ट सब कुछ |
+| `scripts/check-domain-packs.mjs` | प्रति-डोमेन सदस्य तालिका का consistency गेट |
 | `build.mjs` | ऊपर की तीनों फ़ाइलें `../../checkers` से फिर बनाता है |
 | `verify.mjs` | consistency गेट: 53 / 53 / 53 + संस्करण मेल |
 | `.github/workflows/ci.yml` | Node 22 पर verify + pack dry-run |

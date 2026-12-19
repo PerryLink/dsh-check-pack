@@ -219,7 +219,7 @@ Windows PowerShell：
 <details>
 <summary>npm 上装不到最新版本？</summary>
 
-按本仓记录，npm 会在发布新版本时走 2FA 暂存审批；审批落地前，用 git 通道安装最新 main：`dsh plugin --profile web add github:PerryLink/dsh-check-pack`。当前 npm 上的版本是 `0.2.16`，可用 `npm view dsh-check-pack version` 核对。
+按本仓记录，npm 会在发布新版本时走 2FA 暂存审批；审批落地前，用 git 通道安装最新 main：`dsh plugin --profile web add github:PerryLink/dsh-check-pack`。当前 npm 上的版本是 `0.2.17`，可用 `npm view dsh-check-pack version` 核对。
 
 </details>
 
@@ -276,7 +276,7 @@ Windows PowerShell：
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处（本包无原生代码、无网络请求） |
 | 包名 | `dsh-check-pack`（npm）；前身 `@perrylink/dsh-checkers` 已弃用 |
-| npm 版本 | `0.2.16` |
+| npm 版本 | `0.2.17` |
 
 ## 生态与质量
 

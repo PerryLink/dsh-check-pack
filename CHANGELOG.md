@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.17] - 2026-12-19
+
+- Version bump so the tag-triggered OIDC publish workflow runs with the committed `pnpm-workspace.yaml` (`minimumReleaseAgeExclude` for the 53 refreshed pins). Content is identical to 0.2.16 apart from the version and docs; 0.2.16 remains available and its tag is untouched. No checker/runtime change.
+
 ## [0.2.16] - 2026-12-19
 
 - Refreshed all 53 checker pins to their current npm `latest` (e.g. `dsh-aqua-input-check` 0.2.17 → 0.2.27, `dsh-customs-doc-check` 0.2.13 → 0.2.23, `dsh-soe-decision-check` 0.2.18 → 0.2.26, `dsh-tender-matrix` 0.2.18 → 0.2.27); every latest's `engines.dsh` and `@deepseek-ai/dsh-tools` peer range accepts DSH `0.3.0-rc.4`, and `pnpm-lock.yaml` is regenerated accordingly.

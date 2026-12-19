@@ -40,17 +40,17 @@ node scripts/check-domain-packs.mjs
 
 ```sh
 DEMO_DSH_HOME="$(mktemp -d /tmp/dsh-check-pack-demo-XXXXXX)"
-DSH_HOME="$DEMO_DSH_HOME" dsh plugin --profile demo add dsh-check-pack@0.2.16 --registry=https://registry.npmjs.org/
+DSH_HOME="$DEMO_DSH_HOME" dsh plugin --profile demo add dsh-check-pack@0.2.17 --registry=https://registry.npmjs.org/
 ```
 
 实跑输出（节选）：
 
 ```text
-+ dsh-check-pack 0.2.16
++ dsh-check-pack 0.2.17
 ✗ 4 peer dependencies have issues: @deepseek-ai/cordis, @deepseek-ai/dsh-error, @deepseek-ai/dsh-tools and 1 more
 ```
 
-**为什么要写 `@0.2.16`**：DSH 的 pnpm 供应链策略 `minimumReleaseAge` 不会自动选择刚发布不久的版本；不写版本时，`dsh plugin --profile demo add dsh-check-pack` 可能解析到上一版本。需要新版本时显式写 `@<version>`，或等观察期结束。这是 DSH/pnpm 的策略，不是安装失败。
+**为什么要写 `@0.2.17`**：DSH 的 pnpm 供应链策略 `minimumReleaseAge` 不会自动选择刚发布不久的版本；不写版本时，`dsh plugin --profile demo add dsh-check-pack` 可能解析到上一版本。需要新版本时显式写 `@<version>`，或等观察期结束。这是 DSH/pnpm 的策略，不是安装失败。
 
 那 4 条 peer 警告来自成员声明的宿主包 peer 依赖；这个 profile 安装只装了 54 个包（含套件本身），没有把宿主侧包装进 profile。本 Demo **没有启动 Web UI 去确认 53 个成员全部 running**，只验证了配置展开。
 
@@ -187,7 +187,7 @@ node node_modules/dsh-aqua-input-check/samples/quickstart/run.mjs --json \
 ## 6. 限制与未验证项（请先读）
 
 - **本 Demo 没有启动 DSH Web UI，也没有让模型调用 53 个工具。** 已验证的是：清单一致性（53/53/53）、隔离 profile 里的 53 行配置展开、以及 1 个成员（`dsh-aqua-input-check`）的离线样例真实执行。README 的「最近一次核验 rc.4」不应被理解为「53 个成员都已逐个端到端验证」。
-- **套件版本是发布快照；0.2.16 已刷新 pin。** 0.2.16 将 53 个成员 pin 全部更新到 npm `latest`（例如 `dsh-aqua-input-check` `0.2.27`、`dsh-customs-doc-check` `0.2.23`），并逐个核对每个 latest 的 `engines.dsh` 与 `@deepseek-ai/dsh-tools` peer 范围接受 `0.3.0-rc.4`。发布前用 aqua / customs-doc / soe / tender 四个成员的随包样例做了真实运行，均与各自的 `expected/result.json` 一致；**其余 49 个成员没有逐个运行样例，也未全部启动 Web UI 确认 running**。
+- **套件版本是发布快照；0.2.17 使用与 0.2.16 相同的刷新后 pin。** 0.2.16 已将 53 个成员 pin 全部更新到 npm `latest`（例如 `dsh-aqua-input-check` `0.2.27`、`dsh-customs-doc-check` `0.2.23`），并逐个核对每个 latest 的 `engines.dsh` 与 `@deepseek-ai/dsh-tools` peer 范围接受 `0.3.0-rc.4`。发布前用 aqua / customs-doc / soe / tender 四个成员的随包样例做了真实运行，均与各自的 `expected/result.json` 一致；**其余 49 个成员没有逐个运行样例，也未全部启动 Web UI 确认 running**。
 - **profile 安装会出现 4 条 peer 警告**（见第 2 步），本 Demo 没有处理它们。
 - **安装可能落到上一版**：DSH 的 `minimumReleaseAge` 会跳过太新的 npm 版本；需要指定版本时用 `dsh-check-pack@<version>`。
 - **离线实跑要补宿主 peer 包**（见第 4 步），这是维护者验证路径；普通用户不需要装这些，直接在 DSH 里安装套件并在对话里给材料即可。

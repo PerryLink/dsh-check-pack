@@ -2,7 +2,7 @@
 
 > 目标：用最少命令确认「一条命令装齐 53 个核查器」这件事真的成立，并实跑一个随包核查器的脱敏样例，看到真实输入与输出。
 >
-> **本 Demo 实际运行于 2026-12-19**：DeepSeek Harness `dsh-v0.3.0-rc.4`（`dsh --version` 输出 `0.3.0-rc.4`）、Node `v24.22.3`、Linux（WSL2）、npm 镜像 `registry.npmmirror.com`。下文所有命令输出均为该次运行的真实文本，不是示意图，也没有截图。
+> **本 Demo 实际运行于 2026-12-19**：DeepSeek Harness `dsh-v0.3.0-rc.4`（`dsh --version` 输出 `0.3.0-rc.4`）、Node `v24.22.3`、Linux（WSL2）。安装时使用 `--registry=https://registry.npmjs.org/`（本机默认镜像当时缺少个别最新成员版本）；下文所有命令输出均为该次运行的真实文本，不是示意图，也没有截图。
 >
 > 社区插件，与 DeepSeek 官方无关。本 Demo 的边界与未验证项见文末，**不要把本页当作「53 个核查器已在 0.3.0-rc.4 上逐个验证」的声明**。
 
@@ -40,19 +40,19 @@ node scripts/check-domain-packs.mjs
 
 ```sh
 DEMO_DSH_HOME="$(mktemp -d /tmp/dsh-check-pack-demo-XXXXXX)"
-DSH_HOME="$DEMO_DSH_HOME" dsh plugin --profile demo add dsh-check-pack@0.2.15
+DSH_HOME="$DEMO_DSH_HOME" dsh plugin --profile demo add dsh-check-pack@0.2.16 --registry=https://registry.npmjs.org/
 ```
 
 实跑输出（节选）：
 
 ```text
-+ dsh-check-pack 0.2.15
-✗ 3 peer dependencies have issues: @deepseek-ai/cordis, @deepseek-ai/dsh-tools and @deepseek-ai/schemastery
++ dsh-check-pack 0.2.16
+✗ 4 peer dependencies have issues: @deepseek-ai/cordis, @deepseek-ai/dsh-error, @deepseek-ai/dsh-tools and 1 more
 ```
 
-**为什么要写 `@0.2.15`**：同一天不带版本的 `dsh plugin --profile demo add dsh-check-pack` 解析到了 **0.2.14**，因为 DSH 的 pnpm 供应链策略 `minimumReleaseAge` 不会自动安装刚发布不久的版本（0.2.15 当时刚发布几小时）。显式写 `@0.2.15` 才装到 0.2.15。这是 DSH/pnpm 的策略，不是安装失败。
+**为什么要写 `@0.2.16`**：DSH 的 pnpm 供应链策略 `minimumReleaseAge` 不会自动选择刚发布不久的版本；不写版本时，`dsh plugin --profile demo add dsh-check-pack` 可能解析到上一版本。需要新版本时显式写 `@<version>`，或等观察期结束。这是 DSH/pnpm 的策略，不是安装失败。
 
-那 3 条 peer 警告来自成员声明的 `@deepseek-ai/cordis` / `@deepseek-ai/dsh-tools` / `@deepseek-ai/schemastery`；这个 profile 安装只装了 54 个包（含套件本身），没有把宿主侧包装进 profile。本 Demo **没有启动 Web UI 去确认 53 个成员全部 running**，只验证了配置展开。
+那 4 条 peer 警告来自成员声明的宿主包 peer 依赖；这个 profile 安装只装了 54 个包（含套件本身），没有把宿主侧包装进 profile。本 Demo **没有启动 Web UI 去确认 53 个成员全部 running**，只验证了配置展开。
 
 ```sh
 DSH_HOME="$DEMO_DSH_HOME" dsh --profile demo --dump-config | grep -c 'id: dsh-'
@@ -130,7 +130,7 @@ node node_modules/dsh-aqua-input-check/samples/quickstart/run.mjs --json
 # dsh-aqua-input-check 检查结果
 
 - 检查对象：(内联材料)
-- 检查时间：2026-12-19T03:11:12.248Z
+- 检查时间：2026-12-19T03:55:12.080Z
 - 规则集版本：2026.1
 - 统计：错误 0 · 提示 1 · 参考 0
 
@@ -187,8 +187,8 @@ node node_modules/dsh-aqua-input-check/samples/quickstart/run.mjs --json \
 ## 6. 限制与未验证项（请先读）
 
 - **本 Demo 没有启动 DSH Web UI，也没有让模型调用 53 个工具。** 已验证的是：清单一致性（53/53/53）、隔离 profile 里的 53 行配置展开、以及 1 个成员（`dsh-aqua-input-check`）的离线样例真实执行。README 的「最近一次核验 rc.4」不应被理解为「53 个成员都已逐个端到端验证」。
-- **套件版本是发布快照，成员 pin 可能落后。** 截至 2026-12-19，`dsh-check-pack@0.2.15` 里 pin 的 `dsh-aqua-input-check` 是 `0.2.17`、`dsh-customs-doc-check` 是 `0.2.13`，而 npm 当时已有 `0.2.27` / `0.2.23`。这些 pin 的 `@deepseek-ai/dsh-tools` peer 范围止于 `<0.3.0`；上面的样例是在宿主包 `0.3.0-rc.4` 下跑通的，但**其余 52 个成员没有逐一做同样验证**。需要成员级 rc.4 兼容性时，请单独安装该成员的最新版，或等套件重新生成并发布。
-- **profile 安装会出现 3 条 peer 警告**（见第 2 步），本 Demo 没有处理它们。
+- **套件版本是发布快照；0.2.16 已刷新 pin。** 0.2.16 将 53 个成员 pin 全部更新到 npm `latest`（例如 `dsh-aqua-input-check` `0.2.27`、`dsh-customs-doc-check` `0.2.23`），并逐个核对每个 latest 的 `engines.dsh` 与 `@deepseek-ai/dsh-tools` peer 范围接受 `0.3.0-rc.4`。发布前用 aqua / customs-doc / soe / tender 四个成员的随包样例做了真实运行，均与各自的 `expected/result.json` 一致；**其余 49 个成员没有逐个运行样例，也未全部启动 Web UI 确认 running**。
+- **profile 安装会出现 4 条 peer 警告**（见第 2 步），本 Demo 没有处理它们。
 - **安装可能落到上一版**：DSH 的 `minimumReleaseAge` 会跳过太新的 npm 版本；需要指定版本时用 `dsh-check-pack@<version>`。
 - **离线实跑要补宿主 peer 包**（见第 4 步），这是维护者验证路径；普通用户不需要装这些，直接在 DSH 里安装套件并在对话里给材料即可。
 - **没有截图、没有伪造输出**：本页所有输出均为 2026-12-19 在临时 `DSH_HOME` 中的文本结果；截图请以仓库 README 中标注了采集日期的既有图片为准。

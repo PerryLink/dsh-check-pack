@@ -11,7 +11,7 @@
 
 O ponto de entrada da suíte para verificações documentais do domínio chinês (comércio, alfândega, licitações, HSE, medicina, jurídico, governo, manufatura): cada verificador mantém seu nome npm, seu pacote de regras e sua versão; este pacote apenas os traz juntos.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-19).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [Demo de 3–5 minutos](https://github.com/PerryLink/dsh-check-pack/blob/main/docs/DEMO.md) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -151,59 +151,59 @@ Campos do manifesto deste pacote:
 
 | Pacote | Versão |
 |---|---|
-| `dsh-aqua-input-check` | `0.2.17` |
-| `dsh-archive-check` | `0.2.14` |
-| `dsh-bid-ca-precheck` | `0.2.16` |
-| `dsh-bid-qual-check` | `0.2.15` |
-| `dsh-contract-stance` | `0.2.14` |
-| `dsh-customs-doc-check` | `0.2.13` |
-| `dsh-demurrage-ledger` | `0.2.14` |
-| `dsh-drill-script-check` | `0.2.13` |
-| `dsh-eia-guide-check` | `0.2.14` |
-| `dsh-emergency-plan` | `0.2.13` |
-| `dsh-essay-rubric-check` | `0.2.13` |
-| `dsh-evidence-check` | `0.2.16` |
-| `dsh-export-ctl-check` | `0.2.16` |
-| `dsh-fmea-table-check` | `0.2.13` |
-| `dsh-forecast-penalty` | `0.2.13` |
-| `dsh-gongwen-flow-check` | `0.2.14` |
-| `dsh-gongwen-word-check` | `0.2.15` |
-| `dsh-guard-plan-qc` | `0.2.13` |
-| `dsh-hazchem-check` | `0.2.16` |
-| `dsh-hazplan-check` | `0.2.15` |
-| `dsh-hidden-risk-map` | `0.2.13` |
-| `dsh-hs-classify` | `0.2.15` |
-| `dsh-icd-rule-check` | `0.2.15` |
-| `dsh-lawcite-adapter` | `0.2.15` |
-| `dsh-lc-doc-check` | `0.2.14` |
-| `dsh-learning-gap-check` | `0.2.13` |
-| `dsh-medrec-qc` | `0.2.16` |
-| `dsh-nsfc-form-check` | `0.2.15` |
-| `dsh-nurse-record-check` | `0.2.16` |
-| `dsh-origin-rvc-check` | `0.2.14` |
-| `dsh-ota-review-check` | `0.2.15` |
-| `dsh-paper-doc-adapter` | `0.2.13` |
-| `dsh-permit-report-check` | `0.2.15` |
-| `dsh-pipeline-check` | `0.2.12` |
-| `dsh-pleading-draft` | `0.2.14` |
-| `dsh-policy-brief-draft` | `0.2.14` |
-| `dsh-power-loss-split` | `0.3.2` |
-| `dsh-power-ticket-check` | `0.2.13` |
-| `dsh-ppap-check` | `0.2.13` |
-| `dsh-protest-deadline` | `0.2.14` |
-| `dsh-railway-window` | `0.2.12` |
-| `dsh-repair-order-qc` | `0.2.14` |
-| `dsh-review-reply-check` | `0.2.12` |
-| `dsh-rulefile-check` | `0.2.12` |
-| `dsh-safety-brief-check` | `0.2.13` |
-| `dsh-site-log-check` | `0.3.4` |
-| `dsh-soe-decision-check` | `0.2.18` |
-| `dsh-soilwater-check` | `0.2.12` |
-| `dsh-sop-sync-check` | `0.2.12` |
-| `dsh-spc-gbt-adapter` | `0.2.12` |
-| `dsh-tender-extract` | `0.2.15` |
-| `dsh-tender-matrix` | `0.2.18` |
-| `dsh-warranty-calc` | `0.2.14` |
+| `dsh-aqua-input-check` | `0.2.27` |
+| `dsh-archive-check` | `0.2.24` |
+| `dsh-bid-ca-precheck` | `0.2.24` |
+| `dsh-bid-qual-check` | `0.2.23` |
+| `dsh-contract-stance` | `0.2.22` |
+| `dsh-customs-doc-check` | `0.2.23` |
+| `dsh-demurrage-ledger` | `0.2.22` |
+| `dsh-drill-script-check` | `0.2.21` |
+| `dsh-eia-guide-check` | `0.2.23` |
+| `dsh-emergency-plan` | `0.2.21` |
+| `dsh-essay-rubric-check` | `0.2.21` |
+| `dsh-evidence-check` | `0.2.25` |
+| `dsh-export-ctl-check` | `0.2.24` |
+| `dsh-fmea-table-check` | `0.2.21` |
+| `dsh-forecast-penalty` | `0.2.22` |
+| `dsh-gongwen-flow-check` | `0.2.23` |
+| `dsh-gongwen-word-check` | `0.3.3` |
+| `dsh-guard-plan-qc` | `0.2.22` |
+| `dsh-hazchem-check` | `0.2.25` |
+| `dsh-hazplan-check` | `0.2.23` |
+| `dsh-hidden-risk-map` | `0.2.22` |
+| `dsh-hs-classify` | `0.2.23` |
+| `dsh-icd-rule-check` | `0.2.25` |
+| `dsh-lawcite-adapter` | `0.2.25` |
+| `dsh-lc-doc-check` | `0.2.22` |
+| `dsh-learning-gap-check` | `0.2.21` |
+| `dsh-medrec-qc` | `0.2.24` |
+| `dsh-nsfc-form-check` | `0.2.23` |
+| `dsh-nurse-record-check` | `0.2.24` |
+| `dsh-origin-rvc-check` | `0.2.24` |
+| `dsh-ota-review-check` | `0.2.23` |
+| `dsh-paper-doc-adapter` | `0.2.21` |
+| `dsh-permit-report-check` | `0.2.25` |
+| `dsh-pipeline-check` | `0.2.20` |
+| `dsh-pleading-draft` | `0.2.22` |
+| `dsh-policy-brief-draft` | `0.2.23` |
+| `dsh-power-loss-split` | `0.3.10` |
+| `dsh-power-ticket-check` | `0.2.21` |
+| `dsh-ppap-check` | `0.2.22` |
+| `dsh-protest-deadline` | `0.2.22` |
+| `dsh-railway-window` | `0.2.20` |
+| `dsh-repair-order-qc` | `0.2.23` |
+| `dsh-review-reply-check` | `0.2.21` |
+| `dsh-rulefile-check` | `0.2.21` |
+| `dsh-safety-brief-check` | `0.2.21` |
+| `dsh-site-log-check` | `0.3.12` |
+| `dsh-soe-decision-check` | `0.2.26` |
+| `dsh-soilwater-check` | `0.2.20` |
+| `dsh-sop-sync-check` | `0.2.20` |
+| `dsh-spc-gbt-adapter` | `0.2.21` |
+| `dsh-tender-extract` | `0.2.24` |
+| `dsh-tender-matrix` | `0.2.27` |
+| `dsh-warranty-calc` | `0.2.22` |
 
 </details>
 
@@ -219,7 +219,7 @@ Não. Os 53 pacotes são dependências do `dsh-check-pack`, resolvidos na instal
 <details>
 <summary>Por que o npm não me dá a versão mais recente?</summary>
 
-Segundo o registro deste repositório, o npm deixa as versões novas em aprovação 2FA. Até essa aprovação sair, use o canal git: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. A versão que está no npm agora é `0.2.15`; confira com `npm view dsh-check-pack version`.
+Segundo o registro deste repositório, o npm deixa as versões novas em aprovação 2FA. Até essa aprovação sair, use o canal git: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`. A versão que está no npm agora é `0.2.16`; confira com `npm view dsh-check-pack version`.
 
 </details>
 
@@ -276,7 +276,7 @@ Não há divergência automática do upstream. Um `dsh-check-pack` publicado fix
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Onde o DSH rodar (sem código nativo, sem requisições de rede) |
 | Nome do pacote | `dsh-check-pack` no npm; o anterior `@perrylink/dsh-checkers` está obsoleto |
-| Versão npm | `0.2.15` |
+| Versão npm | `0.2.16` |
 
 ## Ecossistema e qualidade
 

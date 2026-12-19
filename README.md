@@ -11,7 +11,7 @@
 
 面向中国领域文档核对（外贸、报关、招投标、HSE、医疗、法律、公文、制造）的套件入口：每个核查器保留自己的 npm 名、规则包和版本，本包只负责把它们一起装进来。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-19）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [3–5 分钟 Demo](https://github.com/PerryLink/dsh-check-pack/blob/main/docs/DEMO.md) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -151,59 +151,59 @@ Windows PowerShell：
 
 | 包 | 版本 |
 |---|---|
-| `dsh-aqua-input-check` | `0.2.17` |
-| `dsh-archive-check` | `0.2.14` |
-| `dsh-bid-ca-precheck` | `0.2.16` |
-| `dsh-bid-qual-check` | `0.2.15` |
-| `dsh-contract-stance` | `0.2.14` |
-| `dsh-customs-doc-check` | `0.2.13` |
-| `dsh-demurrage-ledger` | `0.2.14` |
-| `dsh-drill-script-check` | `0.2.13` |
-| `dsh-eia-guide-check` | `0.2.14` |
-| `dsh-emergency-plan` | `0.2.13` |
-| `dsh-essay-rubric-check` | `0.2.13` |
-| `dsh-evidence-check` | `0.2.16` |
-| `dsh-export-ctl-check` | `0.2.16` |
-| `dsh-fmea-table-check` | `0.2.13` |
-| `dsh-forecast-penalty` | `0.2.13` |
-| `dsh-gongwen-flow-check` | `0.2.14` |
-| `dsh-gongwen-word-check` | `0.2.15` |
-| `dsh-guard-plan-qc` | `0.2.13` |
-| `dsh-hazchem-check` | `0.2.16` |
-| `dsh-hazplan-check` | `0.2.15` |
-| `dsh-hidden-risk-map` | `0.2.13` |
-| `dsh-hs-classify` | `0.2.15` |
-| `dsh-icd-rule-check` | `0.2.15` |
-| `dsh-lawcite-adapter` | `0.2.15` |
-| `dsh-lc-doc-check` | `0.2.14` |
-| `dsh-learning-gap-check` | `0.2.13` |
-| `dsh-medrec-qc` | `0.2.16` |
-| `dsh-nsfc-form-check` | `0.2.15` |
-| `dsh-nurse-record-check` | `0.2.16` |
-| `dsh-origin-rvc-check` | `0.2.14` |
-| `dsh-ota-review-check` | `0.2.15` |
-| `dsh-paper-doc-adapter` | `0.2.13` |
-| `dsh-permit-report-check` | `0.2.15` |
-| `dsh-pipeline-check` | `0.2.12` |
-| `dsh-pleading-draft` | `0.2.14` |
-| `dsh-policy-brief-draft` | `0.2.14` |
-| `dsh-power-loss-split` | `0.3.2` |
-| `dsh-power-ticket-check` | `0.2.13` |
-| `dsh-ppap-check` | `0.2.13` |
-| `dsh-protest-deadline` | `0.2.14` |
-| `dsh-railway-window` | `0.2.12` |
-| `dsh-repair-order-qc` | `0.2.14` |
-| `dsh-review-reply-check` | `0.2.12` |
-| `dsh-rulefile-check` | `0.2.12` |
-| `dsh-safety-brief-check` | `0.2.13` |
-| `dsh-site-log-check` | `0.3.4` |
-| `dsh-soe-decision-check` | `0.2.18` |
-| `dsh-soilwater-check` | `0.2.12` |
-| `dsh-sop-sync-check` | `0.2.12` |
-| `dsh-spc-gbt-adapter` | `0.2.12` |
-| `dsh-tender-extract` | `0.2.15` |
-| `dsh-tender-matrix` | `0.2.18` |
-| `dsh-warranty-calc` | `0.2.14` |
+| `dsh-aqua-input-check` | `0.2.27` |
+| `dsh-archive-check` | `0.2.24` |
+| `dsh-bid-ca-precheck` | `0.2.24` |
+| `dsh-bid-qual-check` | `0.2.23` |
+| `dsh-contract-stance` | `0.2.22` |
+| `dsh-customs-doc-check` | `0.2.23` |
+| `dsh-demurrage-ledger` | `0.2.22` |
+| `dsh-drill-script-check` | `0.2.21` |
+| `dsh-eia-guide-check` | `0.2.23` |
+| `dsh-emergency-plan` | `0.2.21` |
+| `dsh-essay-rubric-check` | `0.2.21` |
+| `dsh-evidence-check` | `0.2.25` |
+| `dsh-export-ctl-check` | `0.2.24` |
+| `dsh-fmea-table-check` | `0.2.21` |
+| `dsh-forecast-penalty` | `0.2.22` |
+| `dsh-gongwen-flow-check` | `0.2.23` |
+| `dsh-gongwen-word-check` | `0.3.3` |
+| `dsh-guard-plan-qc` | `0.2.22` |
+| `dsh-hazchem-check` | `0.2.25` |
+| `dsh-hazplan-check` | `0.2.23` |
+| `dsh-hidden-risk-map` | `0.2.22` |
+| `dsh-hs-classify` | `0.2.23` |
+| `dsh-icd-rule-check` | `0.2.25` |
+| `dsh-lawcite-adapter` | `0.2.25` |
+| `dsh-lc-doc-check` | `0.2.22` |
+| `dsh-learning-gap-check` | `0.2.21` |
+| `dsh-medrec-qc` | `0.2.24` |
+| `dsh-nsfc-form-check` | `0.2.23` |
+| `dsh-nurse-record-check` | `0.2.24` |
+| `dsh-origin-rvc-check` | `0.2.24` |
+| `dsh-ota-review-check` | `0.2.23` |
+| `dsh-paper-doc-adapter` | `0.2.21` |
+| `dsh-permit-report-check` | `0.2.25` |
+| `dsh-pipeline-check` | `0.2.20` |
+| `dsh-pleading-draft` | `0.2.22` |
+| `dsh-policy-brief-draft` | `0.2.23` |
+| `dsh-power-loss-split` | `0.3.10` |
+| `dsh-power-ticket-check` | `0.2.21` |
+| `dsh-ppap-check` | `0.2.22` |
+| `dsh-protest-deadline` | `0.2.22` |
+| `dsh-railway-window` | `0.2.20` |
+| `dsh-repair-order-qc` | `0.2.23` |
+| `dsh-review-reply-check` | `0.2.21` |
+| `dsh-rulefile-check` | `0.2.21` |
+| `dsh-safety-brief-check` | `0.2.21` |
+| `dsh-site-log-check` | `0.3.12` |
+| `dsh-soe-decision-check` | `0.2.26` |
+| `dsh-soilwater-check` | `0.2.20` |
+| `dsh-sop-sync-check` | `0.2.20` |
+| `dsh-spc-gbt-adapter` | `0.2.21` |
+| `dsh-tender-extract` | `0.2.24` |
+| `dsh-tender-matrix` | `0.2.27` |
+| `dsh-warranty-calc` | `0.2.22` |
 
 </details>
 
@@ -219,7 +219,7 @@ Windows PowerShell：
 <details>
 <summary>npm 上装不到最新版本？</summary>
 
-按本仓记录，npm 会在发布新版本时走 2FA 暂存审批；审批落地前，用 git 通道安装最新 main：`dsh plugin --profile web add github:PerryLink/dsh-check-pack`。当前 npm 上的版本是 `0.2.15`，可用 `npm view dsh-check-pack version` 核对。
+按本仓记录，npm 会在发布新版本时走 2FA 暂存审批；审批落地前，用 git 通道安装最新 main：`dsh plugin --profile web add github:PerryLink/dsh-check-pack`。当前 npm 上的版本是 `0.2.16`，可用 `npm view dsh-check-pack version` 核对。
 
 </details>
 
@@ -276,7 +276,7 @@ Windows PowerShell：
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处（本包无原生代码、无网络请求） |
 | 包名 | `dsh-check-pack`（npm）；前身 `@perrylink/dsh-checkers` 已弃用 |
-| npm 版本 | `0.2.15` |
+| npm 版本 | `0.2.16` |
 
 ## 生态与质量
 

@@ -2,7 +2,10 @@
 
 ## [Unreleased]
 
-- Docs: corrected the npm version shown in the five-language READMEs to `0.2.15`, updated the domain-pack count/placement from five to ten, synced the development/layout sections across languages, documented DSH's `minimumReleaseAge` install window, and added `docs/DEMO.md` (a reproducible 3–5 minute walkthrough with a real checker sample). No package/runtime change.
+## [0.2.16] - 2026-12-19
+
+- Refreshed all 53 checker pins to their current npm `latest` (e.g. `dsh-aqua-input-check` 0.2.17 → 0.2.27, `dsh-customs-doc-check` 0.2.13 → 0.2.23, `dsh-soe-decision-check` 0.2.18 → 0.2.26, `dsh-tender-matrix` 0.2.18 → 0.2.27); every latest's `engines.dsh` and `@deepseek-ai/dsh-tools` peer range accepts DSH `0.3.0-rc.4`, and `pnpm-lock.yaml` is regenerated accordingly.
+- Docs: corrected the npm version shown in the five-language READMEs to `0.2.16`, updated the domain-pack count/placement from five to ten, synced the development/layout sections across languages, documented DSH's `minimumReleaseAge` install window, and added `docs/DEMO.md` (a reproducible 3–5 minute walkthrough with a real checker sample). No runtime code change.
 
 ## [0.2.15] - 2026-12-18
 

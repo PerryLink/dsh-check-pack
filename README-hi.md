@@ -219,7 +219,7 @@ Windows PowerShell:
 <details>
 <summary>npm मुझे नवीनतम संस्करण क्यों नहीं देता?</summary>
 
-इस रेपो के रिकॉर्ड के अनुसार, npm नई संस्करणों को 2FA स्वीकृति के लिए रोकता है। वह स्वीकृति आने तक git चैनल इस्तेमाल करें: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`। अभी npm पर संस्करण `0.2.17` है; `npm view dsh-check-pack version` से जाँचें।
+इस रेपो के रिकॉर्ड के अनुसार, npm नई संस्करणों को 2FA स्वीकृति के लिए रोकता है। वह स्वीकृति आने तक git चैनल इस्तेमाल करें: `dsh plugin --profile web add github:PerryLink/dsh-check-pack`। अभी npm पर संस्करण `0.2.18` है; `npm view dsh-check-pack version` से जाँचें।
 
 </details>
 
@@ -276,7 +276,7 @@ upstream से अपने आप कोई बदलाव नहीं आ�
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | जहाँ DSH चलता है (कोई नेटिव कोड नहीं, कोई नेटवर्क अनुरोध नहीं) |
 | पैकेज नाम | npm पर `dsh-check-pack`; पुराना `@perrylink/dsh-checkers` अप्रचलित है |
-| npm संस्करण | `0.2.17` |
+| npm संस्करण | `0.2.18` |
 
 ## इकोसिस्टम और गुणवत्ता
 

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
+
 ## [0.2.17] - 2026-12-19
 
 - Version bump so the tag-triggered OIDC publish workflow runs with the committed `pnpm-workspace.yaml` (`minimumReleaseAgeExclude` for the 53 refreshed pins). Content is identical to 0.2.16 apart from the version and docs; 0.2.16 remains available and its tag is untouched. No checker/runtime change.

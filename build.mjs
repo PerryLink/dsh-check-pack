@@ -2,7 +2,8 @@
 /** Regenerate the suite manifest from the 53 compliance plugin package.json/cordis.patch.yml files. */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
-const root = dirname(new URL(import.meta.url).pathname)
+import { fileURLToPath } from 'node:url'
+const root = dirname(fileURLToPath(import.meta.url))
 const checkers = join(root, '..', '..', 'checkers')
 const rows = []
 for (const d of readdirSync(checkers).sort()) {

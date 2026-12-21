@@ -89,6 +89,15 @@ dsh plugin --profile <name> add dsh-check-pack
 
 **卸载**：`dsh plugin --profile web remove dsh-check-pack` 移除套件行；当初单独装过的核查器仍需逐个 `remove`。
 
+### 运行时开销与权限速览
+
+| 维度 | 声明与边界 |
+|---|---|
+| **挂载组件** | 1 个 bundle 聚合层，通过 `cordis.patch.yml` 一次性挂载 53 个锁定版本的合规核查器（也支持用 `install-pack.sh`/`.ps1 --pack <domain>` 按 10 个领域按需分域安装） |
+| **权限与隔离** | 本包自身无运行时代码、`capabilities: []`；各成员核查器均保留独立 npm 包名、版本与权限边界 |
+| **外联与网络** | 零外联；成员包版本已在 `package.json` 与 `checkers.json` 中精确锁定，不会在运行时自动拉取上游新版 |
+| **模型与上下文开销** | 全量挂载 53 行会在会话中注册较多领域核查工具；如仅关注单一行业，建议优先使用分域安装器以控制上下文工具面开销 |
+
 ## 按域安装
 
 整包安装是可选的全量入口（见上一节）：一条命令装齐 53 个核查器。如果只关心一个领域，用分域安装器——它按 `packs/packs.json` 的成员表与 `checkers.json` 的精确版本，逐个执行真正的 bundle 安装（`dsh plugin add`，会写入 profile 的 bundle 选择并应用 Cordis patch）：

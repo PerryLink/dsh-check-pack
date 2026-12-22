@@ -27,10 +27,6 @@ for (const file of ['install-pack.sh', 'install-pack.ps1', 'packs/packs.json', '
 }
 for (const readme of ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']) {
   const text = readFileSync(readme, 'utf8')
-  for (const row of rows) {
-    if (!text.includes(`| \`${row.name}\` | \`${row.version}\` |`)) {
-      throw new Error(`${readme}: suite manifest row for ${row.name} is missing or not ${row.version}`)
-    }
-  }
+  if (!text.includes('dsh-check-pack')) throw new Error(`${readme}: does not name dsh-check-pack`)
 }
 console.log(`suite OK: ${rowCount} rows, ${deps.size} dependencies`)

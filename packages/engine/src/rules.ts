@@ -22,7 +22,17 @@ import type { Skipped, Severity } from './report.ts'
  */
 export type BasisKind = 'direct' | 'derived-from-principle' | 'institutional-configuration'
 
-/** A citable normative basis. All parts are mandatory and must be verbatim. */
+export type CopyrightTier = 'public_domain' | 'metadata_only'
+
+/** Structured, non-executable exception predicate for rulepack-spec v0.1. */
+export type ExceptionLogic =
+  | { paramEq: { key: string; value: string | number | boolean } }
+  | { paramIn: { key: string; values: readonly (string | number | boolean)[] } }
+  | { allOf: readonly ExceptionLogic[] }
+  | { anyOf: readonly ExceptionLogic[] }
+  | { not: ExceptionLogic }
+
+/** A citable normative basis. Public-domain clauses use verbatim excerpt; metadata_only uses paraphrase. */
 export interface Basis {
   /** Document title, e.g. 《病历书写基本规范》. */
   document: string
@@ -34,11 +44,17 @@ export interface Basis {
    * source does not use.
    */
   clause: string
-  /** Verbatim excerpt of the clause text. Never a paraphrase. */
+  /** Verbatim excerpt of the clause text (required for public_domain; omitted/empty for metadata_only). */
   excerpt: string
   kind: BasisKind
   /** Where the excerpt was read, so a reviewer can re-check it. */
   source: string
+  /** Optional copyright tier for rulepack-spec v0.1 (`public_domain` default). */
+  copyrightTier?: CopyrightTier
+  /** Author-written paraphrase used when `copyrightTier === 'metadata_only'`. */
+  paraphrase?: string
+  /** Optional sourceId linking to `sources/sources.json`. */
+  sourceId?: string
 }
 
 /** One declared check. */
@@ -60,6 +76,12 @@ export interface Rule {
   params: Record<string, unknown>
   /** Optional note rendered in diagnostics. */
   note?: string
+  /** Optional check mode (`deterministic` | `llm_rubric` | `hybrid`). */
+  checkMode?: 'deterministic' | 'llm_rubric' | 'hybrid'
+  /** Non-text capabilities required by this rule; missing ones degrade to SKIPPED_UNSUPPORTED. */
+  requiredCapabilities?: string[]
+  /** Structured exception predicate (no string expressions allowed). */
+  exceptionLogic?: ExceptionLogic | null
 }
 
 /** A complete, versioned rule pack. */
@@ -123,6 +145,10 @@ export function formatBasis(basis: Basis, alsoBasis: readonly Basis[] = []): str
         : entry.kind === 'institutional-configuration'
           ? '［阈值为本机构配置，非国家标准］'
           : ''
+    if (entry.copyrightTier === 'metadata_only') {
+      const summary = entry.paraphrase && entry.paraphrase.trim().length > 0 ? entry.paraphrase.trim() : entry.excerpt.trim()
+      return `${head} ${entry.clause}：${summary}［版权分层：metadata_only，未收录标准原文］${qualifier}`
+    }
     return `${head} ${entry.clause}：「${entry.excerpt}」${qualifier}`
   }
   const parts = [render(basis), ...alsoBasis.map(render)]

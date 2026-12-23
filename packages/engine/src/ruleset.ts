@@ -13,11 +13,12 @@
 
 import { YamlSubsetError, parseYaml, requireString } from './yaml.ts'
 import { SEVERITY_CEILING, SEVERITY_RANK } from './rules.ts'
-import type { Basis, BasisKind, Rule, Ruleset } from './rules.ts'
+import type { Basis, BasisKind, CopyrightTier, ExceptionLogic, Rule, Ruleset } from './rules.ts'
 import type { Severity } from './report.ts'
 
 const SEVERITIES: readonly Severity[] = ['error', 'warn', 'info']
 const BASIS_KINDS: readonly BasisKind[] = ['direct', 'derived-from-principle', 'institutional-configuration']
+const COPYRIGHT_TIERS: readonly CopyrightTier[] = ['public_domain', 'metadata_only']
 
 function asRecord(value: unknown, where: string): Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
@@ -41,16 +42,42 @@ function parseBasis(value: unknown, where: string): Basis {
   if (!BASIS_KINDS.includes(kindRaw as BasisKind)) {
     throw new YamlSubsetError(`${where}: kind must be one of ${BASIS_KINDS.join(' / ')}`)
   }
+  const tierRaw = source.copyrightTier
+  let copyrightTier: CopyrightTier | undefined
+  if (tierRaw !== undefined && tierRaw !== null) {
+    if (typeof tierRaw !== 'string' || !COPYRIGHT_TIERS.includes(tierRaw as CopyrightTier)) {
+      throw new YamlSubsetError(`${where}: copyrightTier must be one of ${COPYRIGHT_TIERS.join(' / ')}`)
+    }
+    copyrightTier = tierRaw as CopyrightTier
+  }
+  const paraphrase = typeof source.paraphrase === 'string' ? source.paraphrase : undefined
+  const sourceId = typeof source.sourceId === 'string' ? source.sourceId : undefined
+  const excerptRaw = typeof source.excerpt === 'string' ? source.excerpt : ''
+
+  if (copyrightTier === 'metadata_only') {
+    if (excerptRaw.trim().length >= 80) {
+      throw new YamlSubsetError(`${where}: metadata_only basis must not embed long verbatim excerpts`)
+    }
+    if (!paraphrase || paraphrase.trim().length < 8) {
+      throw new YamlSubsetError(`${where}: metadata_only basis requires a non-trivial paraphrase (>= 8 chars)`)
+    }
+  } else {
+    requireString(source, 'excerpt', where)
+    if (excerptRaw.trim().length < 8) {
+      throw new YamlSubsetError(`${where}: excerpt is too short to be a verbatim quotation`)
+    }
+  }
+
   const basis: Basis = {
     document: requireString(source, 'document', where),
     number: typeof source.number === 'string' ? source.number : '',
     clause: requireString(source, 'clause', where),
-    excerpt: requireString(source, 'excerpt', where),
+    excerpt: excerptRaw,
     kind: kindRaw as BasisKind,
     source: requireString(source, 'source', where),
-  }
-  if (basis.excerpt.trim().length < 8) {
-    throw new YamlSubsetError(`${where}: excerpt is too short to be a verbatim quotation`)
+    ...(copyrightTier ? { copyrightTier } : {}),
+    ...(paraphrase ? { paraphrase } : {}),
+    ...(sourceId ? { sourceId } : {}),
   }
   return basis
 }
@@ -84,6 +111,15 @@ function parseRule(value: unknown, index: number): Rule {
     rule.alsoBasis = source.alsoBasis.map((entry, offset) => parseBasis(entry, `${where}.alsoBasis[${offset}]`))
   }
   if (typeof source.note === 'string') rule.note = source.note
+  if (source.requiredCapabilities !== undefined && source.requiredCapabilities !== null) {
+    rule.requiredCapabilities = asStringArray(source.requiredCapabilities, `${where}.requiredCapabilities`)
+  }
+  if (source.exceptionLogic !== undefined && source.exceptionLogic !== null) {
+    if (typeof source.exceptionLogic === 'string') {
+      throw new YamlSubsetError(`${where}.exceptionLogic: string expressions are forbidden; use structured exceptionLogic`)
+    }
+    rule.exceptionLogic = source.exceptionLogic as ExceptionLogic
+  }
   return rule
 }
 

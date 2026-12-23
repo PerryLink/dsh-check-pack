@@ -8,20 +8,30 @@
  */
 
 import { readFile, stat } from 'node:fs/promises'
+import { basename, dirname } from 'node:path'
 import { loadRuleset } from './ruleset.ts'
+import { loadExternalRulepack } from './rulepack.ts'
 import type { Ruleset } from './rules.ts'
 
 const cache = new Map<string, Promise<Ruleset>>()
 
 /**
  * Load and cache a rule pack by absolute path.
- * @param path - absolute path to the rule-pack YAML.
+ * Supports both legacy YAML rule files and standalone `rulepack-spec v0.1`
+ * directories (or their `pack.manifest.json` file).
+ * @param path - absolute path to the rule-pack YAML or rulepack directory.
  * @returns the validated ruleset.
  */
 export function loadRulesetFile(path: string, maxBytes = 20 * 1024 * 1024): Promise<Ruleset> {
   const cached = cache.get(path)
   if (cached !== undefined) return cached
   const pending = stat(path).then(async (info) => {
+    if (info.isDirectory()) {
+      return loadExternalRulepack(path)
+    }
+    if (basename(path) === 'pack.manifest.json') {
+      return loadExternalRulepack(dirname(path))
+    }
     if (info.size > maxBytes) throw new Error(`规则库文件过大：${info.size} 字节，上限 ${maxBytes} 字节`)
     return loadRuleset(await readFile(path, 'utf8'))
   })

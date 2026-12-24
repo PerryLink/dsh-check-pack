@@ -80,7 +80,7 @@ Consulta [docs/configuration.md](docs/configuration.md) para la lista completa d
 ## Compatibilidad
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Pins 53 exact checker dependencies
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Pins 53 exact checker dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

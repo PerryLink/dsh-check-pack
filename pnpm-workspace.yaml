@@ -1,4 +1,5 @@
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - dsh-aqua-input-check@0.2.27
   - dsh-archive-check@0.2.24
   - dsh-bid-ca-precheck@0.2.24

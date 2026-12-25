@@ -28,6 +28,7 @@
   "exports": {
     "./plugin": "./lib/plugin.mjs",
     "./report-render": "./lib/report-render.mjs",
+    "./router": "./lib/router.mjs",
     "./sensitive-export-guard": "./lib/sensitive-export-guard.mjs",
     "./contracts/perrylink-report-v1.schema.json": "./contracts/perrylink-report-v1.schema.json",
     "./package.json": "./package.json"

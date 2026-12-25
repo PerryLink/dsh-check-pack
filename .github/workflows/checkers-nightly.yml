@@ -73,6 +73,13 @@ jobs:
     steps:
       - name: Clone checker
         run: git clone --depth 1 "https://github.com/PerryLink/${{ matrix.repo }}.git" repo
+      # The rulepack-loader tests read a sibling ../dsh-rulepacks fixture.
+      # Only the checkers that ship that test need it; pin the fixture repo.
+      - name: Clone rulepack fixture when needed
+        run: |
+          if [ -f repo/tests/rulepack-loader.test.ts ]; then
+            git clone --depth 1 --branch v0.2.0 https://github.com/PerryLink/dsh-rulepacks.git dsh-rulepacks
+          fi
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           version: 11.7.0

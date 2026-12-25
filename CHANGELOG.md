@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-25
+
+- Refresh all 53 checker pins to their DSH 0.4.0-alpha.1 T-line releases published on 2026-12-25; regenerate `checkers.json`, refresh `pnpm-lock.yaml`, and update `minimumReleaseAgeExclude` for the new pins. No checker/runtime code change.
+
 ## [0.2.21] - 2026-12-24
 
 - Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.

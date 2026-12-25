@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perrylink.report/v1",
+  "title": "PerryLink Zero-Runtime Checker Report Contract (perrylink.report/v1)",
+  "type": "object",
+  "required": ["schema", "checker", "checks_run", "skipped", "findings"],
+  "properties": {
+    "schema": { "const": "perrylink.report/v1" },
+    "checker": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "checks_run": { "type": "integer", "minimum": 0 },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "reason"],
+        "properties": {
+          "code": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "summary"],
+        "properties": {
+          "code": { "type": "string" },
+          "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+          "anchor": { "type": "string" },
+          "summary": { "type": "string" },
+          "fix": { "type": "string" }
+        }
+      }
+    },
+    "disclaimer": { "type": "string" }
+  }
+}

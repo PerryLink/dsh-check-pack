@@ -25,12 +25,22 @@
     "node": ">=24.9.0 <25",
     "dsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
+  "exports": {
+    "./plugin": "./lib/plugin.mjs",
+    "./report-render": "./lib/report-render.mjs",
+    "./sensitive-export-guard": "./lib/sensitive-export-guard.mjs",
+    "./contracts/perrylink-report-v1.schema.json": "./contracts/perrylink-report-v1.schema.json",
+    "./package.json": "./package.json"
+  },
   "files": [
     "cordis.patch.yml",
     "checkers.json",
     "install-pack.sh",
     "install-pack.ps1",
     "packs/packs.json",
+    "lib",
+    "contracts",
+    "recipes",
     "verify.mjs",
     "scripts/check-domain-packs.mjs",
     "README.md",

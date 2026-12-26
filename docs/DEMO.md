@@ -56,10 +56,14 @@ DSH_HOME="$DEMO_DSH_HOME" dsh plugin --profile demo add dsh-check-pack@0.2.17 --
 
 ```sh
 DSH_HOME="$DEMO_DSH_HOME" dsh --profile demo --dump-config | grep -c 'id: dsh-'
+# Windows PowerShell
+DSH_HOME="$DEMO_DSH_HOME" dsh --profile demo --dump-config | Select-String 'id: dsh-'
 # 实跑输出：
 # 53
 
 DSH_HOME="$DEMO_DSH_HOME" dsh --profile demo --dump-config | grep -A1 'id: dsh-aqua-input-check'
+# Windows PowerShell
+DSH_HOME="$DEMO_DSH_HOME" dsh --profile demo --dump-config | Select-String 'id: dsh-aqua-input-check'
 # 实跑输出：
 # - id: dsh-aqua-input-check
 #   name: dsh-aqua-input-check

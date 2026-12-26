@@ -29,4 +29,30 @@ for (const readme of ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md
   const text = readFileSync(readme, 'utf8')
   if (!text.includes('dsh-check-pack')) throw new Error(`${readme}: does not name dsh-check-pack`)
 }
+if (pkg.dshWorkshop && pkg.dshWorkshop.schema !== 'omdsh-workshop-package/v1') {
+  throw new Error(`package.json: unexpected dshWorkshop.schema ${pkg.dshWorkshop.schema}`)
+}
+
+const args = process.argv.slice(2)
+const checkRegistry = args.includes('--check-registry')
+const regIdx = args.indexOf('--registry')
+const registryBase = (regIdx >= 0 && args[regIdx + 1] ? args[regIdx + 1] : (process.env.NPM_CONFIG_REGISTRY || 'https://registry.npmjs.org')).replace(/\/+$/, '')
+
+if (checkRegistry) {
+  const missing = []
+  for (const [name, version] of deps.entries()) {
+    const url = `${registryBase}/${encodeURIComponent(name)}/${encodeURIComponent(version)}`
+    try {
+      const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10_000) })
+      if (!res.ok) missing.push(`${name}@${version} (HTTP ${res.status})`)
+    } catch (err) {
+      missing.push(`${name}@${version} (${err instanceof Error ? err.message : String(err)})`)
+    }
+  }
+  if (missing.length > 0) {
+    throw new Error(`registry preflight failed (${missing.length}/${deps.size} unreachable at ${registryBase}):\n  - ${missing.join('\n  - ')}`)
+  }
+  console.log(`registry OK: all ${deps.size} locked versions reachable at ${registryBase}`)
+}
+
 console.log(`suite OK: ${rowCount} rows, ${deps.size} dependencies`)

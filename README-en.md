@@ -37,7 +37,10 @@ Windows PowerShell:
 ### 3. Verify installation
 
 ```bash
+# macOS / Linux
 dsh --profile <name> --dump-config | grep -A1 'id: dsh-aqua-input-check'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'id: dsh-aqua-input-check' -Context 0,1
 node verify.mjs
 ```
 

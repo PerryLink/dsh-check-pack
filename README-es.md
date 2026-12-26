@@ -38,6 +38,8 @@ Windows PowerShell:
 
 ```bash
 dsh --profile <name> --dump-config | grep -A1 'id: dsh-aqua-input-check'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'id: dsh-aqua-input-check'
 node verify.mjs
 ```
 

@@ -6,6 +6,7 @@ $ErrorActionPreference = 'Stop'
 $Root = $PSScriptRoot
 $Pack = $null
 $List = $false
+$DryRun = $false
 $DshProfile = if ($env:DSH_PROFILE) { $env:DSH_PROFILE } else { 'web' }
 
 function Show-Usage {
@@ -14,6 +15,7 @@ Usage: .\install-pack.ps1 [options]
 
   --pack <name>      install only one domain pack
   --list             list domain packs and their members
+  --dry-run          print dsh plugin add commands without executing or requiring dsh
   --profile <name>   DSH profile to install into (default: $env:DSH_PROFILE or web)
   -h, --help         show this help
 
@@ -35,6 +37,7 @@ for ($i = 0; $i -lt $args.Count; $i++) {
     }
     '^--profile=(.+)$' { $DshProfile = $Matches[1] }
     '^--list$' { $List = $true }
+    '^--dry-run$' { $DryRun = $true }
     '^(-h|--help)$' { Show-Usage; exit 0 }
     default { throw "install-pack: unknown option: $arg" }
   }
@@ -70,6 +73,13 @@ $specs = @($names | ForEach-Object {
   if (-not $versions.ContainsKey($_)) { throw "install-pack: $_ is not in checkers.json" }
   "$_@$($versions[$_])"
 })
+
+if ($DryRun) {
+  foreach ($spec in $specs) {
+    "dsh plugin --profile $DshProfile add $spec"
+  }
+  exit 0
+}
 
 if (-not (Get-Command dsh -ErrorAction SilentlyContinue)) {
   throw 'install-pack: dsh is required (install DeepSeek Harness first)'

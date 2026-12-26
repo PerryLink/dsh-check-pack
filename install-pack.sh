@@ -8,6 +8,7 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PACK=
 LIST=0
+DRY_RUN=0
 PROFILE=${DSH_PROFILE:-web}
 
 usage() {
@@ -16,6 +17,7 @@ Usage: ./install-pack.sh [options]
 
   --pack <name>      install only one domain pack
   --list             list domain packs and their members
+  --dry-run          print dsh plugin add commands without executing or requiring dsh
   --profile <name>   DSH profile to install into (default: $DSH_PROFILE or web)
   -h, --help         show this help
 
@@ -45,6 +47,10 @@ while [ $# -gt 0 ]; do
       ;;
     --list)
       LIST=1
+      shift
+      ;;
+    --dry-run)
+      DRY_RUN=1
       shift
       ;;
     -h|--help)
@@ -99,6 +105,16 @@ NODE
 
 if [ "$LIST" -eq 1 ]; then
   printf '%s\n' "$SPECS"
+  exit 0
+fi
+
+if [ "$DRY_RUN" -eq 1 ]; then
+  while IFS= read -r spec; do
+    [ -n "$spec" ] || continue
+    echo "dsh plugin --profile $PROFILE add $spec"
+  done <<EOF
+$SPECS
+EOF
   exit 0
 fi
 

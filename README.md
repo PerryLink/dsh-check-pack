@@ -12,6 +12,8 @@
 
 `dsh-check-pack` 是面向中国领域文档核对（外贸、报关、招投标、HSE、医疗、法律、公文、制造）的 DeepSeek Harness（DSH）合规核查器套件入口（前身为已弃用的 `@perrylink/dsh-checkers`）。本包自身不包含核查代码，仅通过 `cordis.patch.yml` 一次性挂载 `checkers.json` 中精确锁定的 53 个成员插件；每个成员仍保留独立的 npm 包名、规则包、版本与配置边界。
 
+> **安装与卸载须知**：本包自身注册 **0 个对话工具**（纯安装入口）；卸载 `dsh-check-pack` 时不会自动清空你手工定制或独立保留的成员配置。若只关注单一业务域，强烈建议改用下方分域脚本按需安装，以控制会话工具面体积。发布前可执行 `node verify.mjs --check-registry` 预检 53 个锁版包在目标 npm registry 上是否全部可达。
+
 ## 快速上手
 
 ### 1. 全量安装（53 个核查器）
@@ -36,10 +38,28 @@ Windows PowerShell：
 .\install-pack.ps1 --pack tender
 ```
 
+## 按域安装
+
+| 领域 | 名称 | 成员核查器 | 数量 |
+|---|---|---|---|
+| `legal` | 法律合规 | `dsh-contract-stance`、`dsh-evidence-check`、`dsh-export-ctl-check`、`dsh-lawcite-adapter`、`dsh-pleading-draft` | 5 |
+| `finance` | 财务与贸易 | `dsh-customs-doc-check`、`dsh-demurrage-ledger`、`dsh-forecast-penalty`、`dsh-hs-classify`、`dsh-lc-doc-check`、`dsh-origin-rvc-check`、`dsh-railway-window`、`dsh-warranty-calc` | 8 |
+| `tender` | 招投标 | `dsh-bid-ca-precheck`、`dsh-bid-qual-check`、`dsh-protest-deadline`、`dsh-tender-extract`、`dsh-tender-matrix` | 5 |
+| `research` | 科研与教研 | `dsh-essay-rubric-check`、`dsh-learning-gap-check`、`dsh-nsfc-form-check`、`dsh-paper-doc-adapter`、`dsh-review-reply-check` | 5 |
+| `gongwen` | 公文与政务 | `dsh-archive-check`、`dsh-gongwen-flow-check`、`dsh-gongwen-word-check`、`dsh-permit-report-check`、`dsh-policy-brief-draft` | 5 |
+| `hse` | 安全与应急 | `dsh-aqua-input-check`、`dsh-drill-script-check`、`dsh-emergency-plan`、`dsh-hazchem-check`、`dsh-hidden-risk-map`、`dsh-power-loss-split`、`dsh-power-ticket-check`、`dsh-safety-brief-check` | 8 |
+| `construction` | 工程建设 | `dsh-eia-guide-check`、`dsh-guard-plan-qc`、`dsh-hazplan-check`、`dsh-site-log-check`、`dsh-soilwater-check` | 5 |
+| `quality` | 质量与制造 | `dsh-fmea-table-check`、`dsh-ota-review-check`、`dsh-pipeline-check`、`dsh-ppap-check`、`dsh-repair-order-qc`、`dsh-spc-gbt-adapter` | 6 |
+| `medical` | 医疗病案 | `dsh-icd-rule-check`、`dsh-medrec-qc`、`dsh-nurse-record-check` | 3 |
+| `governance` | 治理与规程 | `dsh-rulefile-check`、`dsh-soe-decision-check`、`dsh-sop-sync-check` | 3 |
+
 ### 3. 验证生效
 
 ```bash
+# macOS / Linux
 dsh --profile <name> --dump-config | grep -A1 'id: dsh-aqua-input-check'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'id: dsh-aqua-input-check' -Context 0,1
 node verify.mjs
 ```
 

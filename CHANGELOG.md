@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.23] - 2026-12-26
+
+- feat(router): add zero-dependency lazy domain-pack router and ctx.checkPackRouter service
+
 ## [0.2.22] - 2026-12-25
 
 - Refresh all 53 checker pins to their DSH 0.4.0-alpha.1 T-line releases published on 2026-12-25; regenerate `checkers.json`, refresh `pnpm-lock.yaml`, and update `minimumReleaseAgeExclude` for the new pins. No checker/runtime code change.

@@ -22,10 +22,12 @@ const cache = new Map<string, Promise<Ruleset>>()
  * @param path - absolute path to the rule-pack YAML or rulepack directory.
  * @returns the validated ruleset.
  */
-export function loadRulesetFile(path: string, maxBytes = 20 * 1024 * 1024): Promise<Ruleset> {
+export function loadRulesetFile(path: string, maxBytes = 20 * 1024 * 1024, signal?: AbortSignal): Promise<Ruleset> {
+  signal?.throwIfAborted()
   const cached = cache.get(path)
   if (cached !== undefined) return cached
   const pending = stat(path).then(async (info) => {
+    signal?.throwIfAborted()
     if (info.isDirectory()) {
       return loadExternalRulepack(path)
     }
@@ -33,7 +35,7 @@ export function loadRulesetFile(path: string, maxBytes = 20 * 1024 * 1024): Prom
       return loadExternalRulepack(dirname(path))
     }
     if (info.size > maxBytes) throw new Error(`规则库文件过大：${info.size} 字节，上限 ${maxBytes} 字节`)
-    return loadRuleset(await readFile(path, 'utf8'))
+    return loadRuleset(await readFile(path, { encoding: 'utf8', signal }))
   })
   cache.set(path, pending)
   pending.catch(() => cache.delete(path))

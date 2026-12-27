@@ -8,6 +8,11 @@
 
 ![dsh-check-pack 在 DSH Web UI 中的已安装卡片](docs/assets/dsh-check-pack-plugins-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 使用 dsh-check-pack 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-check-pack` 是面向中国领域文档核对（外贸、报关、招投标、HSE、医疗、法律、公文、制造）的 DeepSeek Harness（DSH）合规核查器套件入口（前身为已弃用的 `@perrylink/dsh-checkers`）。本包自身不包含核查代码，仅通过 `cordis.patch.yml` 一次性挂载 `checkers.json` 中精确锁定的 53 个成员插件；每个成员仍保留独立的 npm 包名、规则包、版本与配置边界。
@@ -63,6 +68,11 @@ dsh --profile <name> --dump-config | Select-String 'id: dsh-aqua-input-check' -C
 node verify.mjs
 ```
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **一条命令装齐 53 个核查器**：通过 `cordis.patch.yml` 一层 `insert` 写入 53 行 Cordis 配置，免去逐包安装与维护的繁琐。
@@ -102,7 +112,7 @@ node verify.mjs
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 含 53 个精确锁定版本的核查器依赖
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 含 53 个精确锁定版本的核查器依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

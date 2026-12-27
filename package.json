@@ -14,7 +14,9 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
-    "capabilities": [],
+    "capabilities": [
+      "tools:register"
+    ],
     "labels": [
       "compliance",
       "checkers",
@@ -120,7 +122,10 @@
     "checklist",
     "tender",
     "customs",
-    "hse"
+    "hse",
+    "perrylink",
+    "checkers",
+    "suite"
   ],
   "homepage": "https://github.com/PerryLink/dsh-check-pack#readme",
   "bugs": {

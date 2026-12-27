@@ -83,7 +83,7 @@ See [docs/configuration.md](docs/configuration.md) for the complete 10-domain ro
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Pins 53 exact checker dependencies
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` · Pins 53 exact checker dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

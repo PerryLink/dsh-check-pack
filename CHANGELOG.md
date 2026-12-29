@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.27] - 2026-12-29
+
+- Update internal references to the renamed `perrylink-dsh-contracts` package.
+
 ## [0.2.25] - 2026-12-29
 
 - test(verify): assert `engines.dsh` covers the `0.4.0-rc.1` baseline and `engines.node` includes Node 26 (`>=26.13.1`).

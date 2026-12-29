@@ -30,7 +30,7 @@ test('registers single host ctx.reportRender service and enforces INCOMPLETE on 
   assert.doesNotMatch(res.markdown, /\[PASS\]/)
 })
 
-test('treats @perrylink/dsh-contracts severity=error findings as FAIL', () => {
+test('treats perrylink-dsh-contracts severity=error findings as FAIL', () => {
   const provided = new Map()
   apply({ provide: (k, v) => provided.set(k, v) })
   const service = provided.get('reportRender')

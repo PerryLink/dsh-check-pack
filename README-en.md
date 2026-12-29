@@ -93,7 +93,7 @@ DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` 
 ## Extensions & Advanced Usage
 
 - Rebuild manifests from a local `../../checkers` workspace using `node build.mjs`.
-- Opt-in inside `dsh-kit` (`--include-checkers`) to keep default profiles lightweight.
+- Opt-in inside `perrylink-dsh-kit` (`--include-checkers`) to keep default profiles lightweight.
 - Uninstall via `dsh plugin --profile <name> remove dsh-check-pack` (independently installed checkers must be removed individually).
 
 ## FAQ

@@ -122,7 +122,7 @@ DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` 
 ## 扩展与进阶
 
 - 如在工作区维护本地核查器镜像，可运行 `node build.mjs` 从 `../../checkers` 重新生成依赖、补丁与 `checkers.json` 清单。
-- 本包在 `dsh-kit` 中为显式 opt-in 选项（需 `--include-checkers` 或单独安装），便于保持轻量级默认环境。
+- 本包在 `perrylink-dsh-kit` 中为显式 opt-in 选项（需 `--include-checkers` 或单独安装），便于保持轻量级默认环境。
 - 卸载套件执行 `dsh plugin --profile <name> remove dsh-check-pack`（此前单独安装过的成员插件需另行移除）。
 
 ## FAQ

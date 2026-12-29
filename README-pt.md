@@ -92,7 +92,7 @@ DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` 
 ## Extensões e uso avançado
 
 - Reconstrua os manifestos a partir de um workspace local `../../checkers` usando `node build.mjs`.
-- Ative opcionalmente dentro do `dsh-kit` (`--include-checkers`) para manter perfis padrão leves.
+- Ative opcionalmente dentro do `perrylink-dsh-kit` (`--include-checkers`) para manter perfis padrão leves.
 - Desinstale via `dsh plugin --profile <name> remove dsh-check-pack` (verificadores instalados separadamente precisam ser removidos individualmente).
 
 ## Perguntas frequentes

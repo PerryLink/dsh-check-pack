@@ -122,7 +122,7 @@ DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` 
 ## Aller plus loin
 
 - Si vous maintenez un miroir local des vérificateurs dans votre espace de travail, exécutez `node build.mjs` pour régénérer dépendances, patch et `checkers.json` depuis `../../checkers`.
-- Dans `dsh-kit`, ce paquet est opt-in explicite (`--include-checkers` ou installation séparée) afin de garder un environnement par défaut léger.
+- Dans `perrylink-dsh-kit`, ce paquet est opt-in explicite (`--include-checkers` ou installation séparée) afin de garder un environnement par défaut léger.
 - Pour désinstaller la suite : `dsh plugin --profile <name> remove dsh-check-pack` (les membres installés séparément auparavant doivent être retirés individuellement).
 
 ## FAQ

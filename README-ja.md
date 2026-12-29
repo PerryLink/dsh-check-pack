@@ -122,7 +122,7 @@ DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` 
 ## 応用と発展
 
 - ワークスペースにローカルのチェッカーミラーを保守している場合、`node build.mjs` で `../../checkers` から依存・パッチ・`checkers.json` を再生成できます。
-- `dsh-kit` では軽量な既定環境を保つため明示的 opt-in（`--include-checkers` または個別導入）扱いとなっています。
+- `perrylink-dsh-kit` では軽量な既定環境を保つため明示的 opt-in（`--include-checkers` または個別導入）扱いとなっています。
 - スイート削除は `dsh plugin --profile <name> remove dsh-check-pack`（事前に個別導入したメンバーは別途削除が必要）。
 
 ## FAQ

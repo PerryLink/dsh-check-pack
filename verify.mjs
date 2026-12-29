@@ -32,6 +32,12 @@ for (const readme of ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md
 if (pkg.dshWorkshop && pkg.dshWorkshop.schema !== 'omdsh-workshop-package/v1') {
   throw new Error(`package.json: unexpected dshWorkshop.schema ${pkg.dshWorkshop.schema}`)
 }
+if (!pkg.engines?.dsh || !/0\.4\./.test(String(pkg.engines.dsh))) {
+  throw new Error(`package.json: engines.dsh (${pkg.engines?.dsh || 'missing'}) must cover the 0.4.0-rc.1 baseline`)
+}
+if (!pkg.engines?.node || !/26\.13\.1/.test(String(pkg.engines.node))) {
+  throw new Error(`package.json: engines.node (${pkg.engines?.node || 'missing'}) must include Node 26 compatibility (>=26.13.1)`)
+}
 
 const args = process.argv.slice(2)
 const checkRegistry = args.includes('--check-registry')

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.25] - 2026-12-29
+
+- test(verify): assert `engines.dsh` covers the `0.4.0-rc.1` baseline and `engines.node` includes Node 26 (`>=26.13.1`).
+
 ## [0.2.24] - 2026-12-27
 
 - Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.

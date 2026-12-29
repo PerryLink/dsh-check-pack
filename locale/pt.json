@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Pacote de verificação",
+    "description": "Ponto de entrada da suíte de verificações documentais setoriais na China (comércio, alfândega, licitações, HSE, saúde, jurídico, governo, manufatura): cada verificador mantém seu nome npm, pacote de regras e versão; este pacote apenas os reúne."
+  }
+}

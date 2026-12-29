@@ -1,6 +1,6 @@
 {
   "name": "dsh-check-pack",
-  "version": "0.2.25",
+  "version": "0.2.26",
   "description": "One-command installer for the 53-checker PerryLink compliance suite: installs every checker and inserts all 53 Cordis rows in one bundle layer.",
   "license": "Apache-2.0",
   "repository": {
@@ -47,9 +47,14 @@
     "verify.mjs",
     "scripts/check-domain-packs.mjs",
     "README.md",
+    "README-zh-TW.md",
     "README-en.md",
+    "README-fr.md",
+    "README-ru.md",
     "README-es.md",
     "README-pt.md",
+    "README-de.md",
+    "README-ja.md",
     "README-hi.md",
     "docs/*.md",
     "docs/assets/*",

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prüfpaket",
+    "description": "Zentraler Einstieg für die Suite domänenspezifischer Dokumentprüfungen für China (Handel, Zoll, Ausschreibungen, HSE, Medizin, Recht, Behörden, Fertigung): Jeder Prüfer behält seinen npm-Namen, sein Regelwerk und seine Version; dieses Paket bündelt sie lediglich."
+  }
+}

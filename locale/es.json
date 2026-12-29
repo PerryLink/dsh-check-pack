@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paquete de verificación",
+    "description": "Punto de entrada del conjunto de verificaciones documentales sectoriales en China (comercio, aduanas, licitaciones, HSE, médico, legal, gobierno, manufactura): cada verificador conserva su nombre npm, conjunto de reglas y versión; este paquete solo los agrupa."
+  }
+}

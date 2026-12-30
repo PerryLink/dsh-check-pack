@@ -5,8 +5,8 @@ import { execFileSync } from 'node:child_process'
 // In the workspace the checker sources are two levels up; in the standalone
 // GitHub repo they are absent, so regeneration is opt-in and never required by CI.
 if (process.env.CHECK_BUILD === '1' && existsSync('../../checkers')) {
-  execFileSync(process.execPath, ['build.mjs'], { stdio: 'inherit' })
-  execFileSync('git', ['diff', '--exit-code', '--', 'package.json', 'cordis.patch.yml', 'checkers.json'], { stdio: 'inherit' })
+  execFileSync(process.execPath, ['build.mjs'], { stdio: 'inherit', windowsHide: true })
+  execFileSync('git', ['diff', '--exit-code', '--', 'package.json', 'cordis.patch.yml', 'checkers.json'], { stdio: 'inherit', windowsHide: true })
 }
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))

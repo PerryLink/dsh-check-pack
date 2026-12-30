@@ -11,7 +11,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-check-pack 对当前工作区执行一次快速检查并输出结构化摘要。
+> 先运行 `./install-pack.sh --list`（或 Windows 下 `.\install-pack.ps1 --list`）查看 10 个业务域分包，再按需安装对应领域的核查器并在会话中直接核对你的目标文档。
 
 ## 简介
 
@@ -112,7 +112,7 @@ node verify.mjs
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` · 含 53 个精确锁定版本的核查器依赖
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` PTC 默认模式：53 个成员核查器支持只读并发调用与结构化输出）· Node.js `^24.22.3 || >=26.13.1` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -151,3 +151,4 @@ node scripts/check-domain-packs.mjs
 本仓库采用 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->

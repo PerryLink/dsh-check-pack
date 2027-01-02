@@ -49,13 +49,14 @@
     "README.md",
     "README-zh-TW.md",
     "README-en.md",
-    "README-fr.md",
-    "README-ru.md",
+    "README-ja.md",
+    "README-ko.md",
+    "README-hi.md",
     "README-es.md",
     "README-pt.md",
+    "README-fr.md",
     "README-de.md",
-    "README-ja.md",
-    "README-hi.md",
+    "README-ru.md",
     "docs/*.md",
     "docs/assets/*",
     "LICENSE",
@@ -177,7 +178,8 @@
     "url": "https://github.com/PerryLink"
   },
   "scripts": {
-    "check": "node verify.mjs",
-    "check:packs": "node scripts/check-domain-packs.mjs"
+    "check": "node verify.mjs && pnpm run check:packs && pnpm run check:readmes",
+    "check:packs": "node scripts/check-domain-packs.mjs",
+    "check:readmes": "node scripts/check-readme-sync.mjs"
   }
 }

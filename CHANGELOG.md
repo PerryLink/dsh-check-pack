@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.2.28] - 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## [0.2.27] - 2026-12-29
 
 - Update internal references to the renamed `perrylink-dsh-contracts` package.
